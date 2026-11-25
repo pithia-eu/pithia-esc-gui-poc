@@ -8,7 +8,7 @@ from .constants import (
     PITHIA_METADATA_SERVER_HTTPS_URL_BASE,
     STATIC_DATASET_TYPE_DESCRIPTION,
 )
-from .converted_xml_correction_functions import *
+from .json_support_config import *
 from .managers import *
 from .querysets import *
 from .xml_metadata_mapping_shortcuts import (
@@ -477,7 +477,7 @@ class Project(ScientificMetadata):
     type_readable = 'project'
     type_plural_readable = 'projects'
     type_description_readable = 'An identifiable activity designed to accomplish a set of objectives.'
-    converted_xml_correction_function = correct_project_xml_converted_to_dict
+    converted_xml_correction_function = configure_project_json_support
     _browse_detail_page_url_name = 'browse:project_detail'
     root_element_name = 'Project'
 
@@ -502,7 +502,7 @@ class Platform(ScientificMetadata):
     type_readable = 'platform'
     type_plural_readable = 'platforms'
     type_description_readable = 'An identifiable object that brings the acquisition instrument(s) to the appropriate environment (e.g., satellite, ground observatory).'
-    converted_xml_correction_function = correct_platform_xml_converted_to_dict
+    converted_xml_correction_function = configure_platform_json_support
     _browse_detail_page_url_name = 'browse:platform_detail'
     root_element_name = 'Platform'
 
@@ -523,7 +523,7 @@ class Operation(ScientificMetadata):
     type_readable = 'operation'
     type_plural_readable = 'operations'
     type_description_readable = 'Description of how a platform operates in order to support data acquisition by the instrument.'
-    converted_xml_correction_function = correct_operation_xml_converted_to_dict
+    converted_xml_correction_function = configure_operation_json_support
     _browse_detail_page_url_name = 'browse:operation_detail'
     root_element_name = 'Operation'
 
@@ -544,7 +544,7 @@ class Instrument(ScientificMetadata):
     type_readable = 'instrument'
     type_plural_readable = 'instruments'
     type_description_readable = 'An object responsible for interacting with the Feature of Interest in order to acquire Observed Property values.'
-    converted_xml_correction_function = correct_instrument_xml_converted_to_dict
+    converted_xml_correction_function = configure_instrument_json_support
     _browse_detail_page_url_name = 'browse:instrument_detail'
     root_element_name = 'Instrument'
 
@@ -587,7 +587,7 @@ class AcquisitionCapabilities(ScientificMetadata):
     type_readable = 'acquisition capabilities'
     type_plural_readable = 'acquisition capabilities'
     type_description_readable = 'List of Process Capability descriptions for a particular Instrument in its particular mode of operation.'
-    converted_xml_correction_function = correct_acquisition_capability_set_xml_converted_to_dict
+    converted_xml_correction_function = configure_acquisition_capability_set_json_support
     _browse_detail_page_url_name = 'browse:acquisition_capability_set_detail'
     root_element_name = 'AcquisitionCapabilities'
 
@@ -615,7 +615,7 @@ class Acquisition(ScientificMetadata):
     type_readable = 'acquisition'
     type_plural_readable = 'acquisitions'
     type_description_readable = 'Interaction of the Instrument with the Feature of Interest to obtain its Observed Properties.'
-    converted_xml_correction_function = correct_acquisition_xml_converted_to_dict
+    converted_xml_correction_function = configure_acquisition_json_support
     _browse_detail_page_url_name = 'browse:acquisition_detail'
     root_element_name = 'Acquisition'
 
@@ -636,7 +636,7 @@ class ComputationCapabilities(ScientificMetadata):
     type_readable = 'computation capabilities'
     type_plural_readable = 'computation capabilities'
     type_description_readable = 'List of Process Capability descriptions for a particular Computation component.'
-    converted_xml_correction_function = correct_computation_capability_set_xml_converted_to_dict
+    converted_xml_correction_function = configure_computation_capability_set_json_support
     _browse_detail_page_url_name = 'browse:computation_capability_set_detail'
     root_element_name = 'ComputationCapabilities'
 
@@ -671,7 +671,7 @@ class Computation(ScientificMetadata):
     type_readable = 'computation'
     type_plural_readable = 'computations'
     type_description_readable = 'Numerical calculation without interacting with the Feature of Interest; characterised by its numerical input and output.'
-    converted_xml_correction_function = correct_computation_xml_converted_to_dict
+    converted_xml_correction_function = configure_computation_json_support
     _browse_detail_page_url_name = 'browse:computation_detail'
     root_element_name = 'Computation'
 
@@ -692,7 +692,7 @@ class Process(ScientificMetadata):
     type_readable = 'process'
     type_plural_readable = 'processes'
     type_description_readable = 'A designated procedure used to assign a number, term, or other symbols to a Phenomenon generating the Result; consists of Acquisitions and Computations.'
-    converted_xml_correction_function = correct_process_xml_converted_to_dict
+    converted_xml_correction_function = configure_process_json_support
     _browse_detail_page_url_name = 'browse:process_detail'
     root_element_name = 'CompositeProcess'
 
@@ -727,7 +727,7 @@ class DataCollection(ScientificMetadata):
     type_readable = 'data collection'
     type_plural_readable = 'data collections'
     type_description_readable = 'Top-level definition of a collection of the model or measurement data, with CollectionResults pointing to its URL(s) for accessing the data.'
-    converted_xml_correction_function = correct_data_collection_xml_converted_to_dict
+    converted_xml_correction_function = configure_data_collection_json_support
     _browse_detail_page_url_name = 'browse:data_collection_detail'
     root_element_name = 'DataCollection'
 
