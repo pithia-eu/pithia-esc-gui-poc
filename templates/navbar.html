@@ -143,38 +143,20 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <div class="dropdown">
-                        {% if request.session.institution_for_login_session %}
-                        <a
-                            href="#"
-                            class="nav-link dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Manage Registrations</a>
-                        <ul class="dropdown-menu" data-bs-popper="static">
-                            <li>
-                                <a href="{% url 'registration_help' %}" class="dropdown-item">
-                                    Registration Help
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'resource_management:index' %}" class="dropdown-item">
-                                    Manage Registrations
-                                </a>
-                            </li>
-                        </ul>
-                        {% else %}
-                        <a href="{% url 'registration_help' %}" class="nav-link link-plain-by-default">
-                            Registration Help
-                        </a>
-                        {% endif %}
-                    </div>
+                    <a
+                        href="https://esc.pithia.eu/dashboard/"
+                        class="nav-link link-plain-by-default">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="d-xl-inline d-none bi bi-columns-gap me-2" viewBox="0 0 16 16">
+                            <path d="M6 1v3H1V1zM1 0a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm14 12v3h-5v-3zm-5-1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zM6 8v7H1V8zM1 7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm14-6v7h-5V1zm-5-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1z"/>
+                        </svg>Nodes Dashboard</a>
                 </li>
-                <li class="nav-item">
-                    <a href="https://pithia-nrf.eu" class="nav-link link-plain-by-default">
-                        About<span class="d-xxl-inline d-xl-none d-inline"> PITHIA-NRF</span>
+                {% if request.session.institution_for_login_session %}
+                <li class="nav-item manage-registrations-nav-item ps-xl-3 ps-0">
+                    <a href="{% url 'resource_management:index' %}" class="nav-link link-plain-by-default">
+                        Manage Registrations
                     </a>
                 </li>
+                {% endif %}
             </ul>
             <div class="d-md-none d-block border-top py-3">
                 <div>

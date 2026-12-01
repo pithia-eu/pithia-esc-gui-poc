@@ -181,6 +181,10 @@ a.header-logo-link:focus-visible {
     text-decoration: underline;
 }
 
+.manage-registrations-nav-item {
+    border-inline-start: none;
+}
+
 /* Navbar, footer */
 a.nav-link {
     text-decoration: none;
@@ -2123,6 +2127,10 @@ ul.tree ul {
 
     .foi-hm-section {
         contain: size;
+    }
+
+    .manage-registrations-nav-item {
+        border-inline-start: var(--bs-border-style) var(--bs-border-width) var(--bs-border-color);
     }
 }
 

@@ -6,17 +6,34 @@
 {% endblock breadcrumbs %}
 {% block content %}
 <div class="d-flex flex-column row-gap-3 col-xl-7 col-lg-9">
-    <h1 class="border-bottom pb-4">{{ title }}</h1>
+    <h1 class="border-bottom pb-4 mb-0">{{ title }}</h1>
     <section class="border-bottom pb-5">
-        <div class="d-flex flex-column align-items-start row-gap-4">
-            <h2>Articles</h2>
+        <div class="d-flex flex-column align-items-start row-gap-3">
+            <h2 id="articles" class="mt-2">Articles</h2>
             <p>
                 We currently have a limited number of help articles available in the e-Science Centre. For more personal
                 support with problems or queries, <a href="#support-heading" class="link-underline-by-default">raise a ticket below</a>
                 with our support team.
             </p>
             <a class="icon-link icon-link-hover link-underline-by-default" href="{% url 'help:index' %}">
-                See all help topics
+                Go to Help Articles
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right ms-1" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+    <section class="border-bottom pb-5">
+        <div class="d-flex flex-column align-items-start row-gap-3">
+            <h2 id="guides" class="mt-2">Registration Guides</h2>
+            <p>
+                Guides on how to register/join an institution at the
+                e-Science Centre and how to register metadata through
+                your institution are available at the Registration Guides
+                page.
+            </p>
+            <a class="icon-link icon-link-hover link-underline-by-default" href="{% url 'registration_help' %}">
+                Go to Registration Guides
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right ms-1" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
                 </svg>
@@ -25,17 +42,20 @@
     </section>
     <section>
         <div class="d-flex flex-column align-items-start row-gap-3">
-            <h2 id="support-heading" class="mt-3">GGUS Helpdesk</h2>
+            <h2 id="support-heading" class="mt-2">Get Support</h2>
             <p class="mb-2">
-                You can raise a ticket with us via the GGUS helpdesk service.
-                To use GGUS, you will need to sign up/log in with an EGI
+                You can raise a ticket with us through <b>GGUS Helpdesk</b>. To
+                use GGUS, you will need to sign up/log in with an EGI
                 Check-in account, which GGUS will ask for before you can
                 start creating your ticket.
             </p>
             <p class="mb-2">
                 <strong>
                     If this is your first time raising a ticket, please refer
-                    to <a href="{% url 'help:ggus_raise_a_ticket' %}" target="_blank" class="link-underline-by-default">this guide</a>.
+                    to <a
+                        href="{% url 'help:ggus_raise_a_ticket' %}"
+                        target="_blank"
+                        class="link-underline-by-default">this help article</a>.
                 </strong>
             </p>
             <div class="alert alert-light">
@@ -47,7 +67,7 @@
                 target="_blank"
                 id="raise-ticket-link"
                 class="btn btn-outline-dark btn-lg fw-bold">
-                Raise a ticket with GGUS</a>
+                Raise a ticket with GGUS Helpdesk</a>
         </div>
     </section>
 </div>
