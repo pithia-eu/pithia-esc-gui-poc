@@ -24,11 +24,15 @@
         <div class="metadata-detail-layout__header">
             <div class="resource-detail-top-section">
                 <div class="d-flex flex-column align-items-start row-gap-1 mb-2">
-                    <h1 class="text-break mb-0">{{ resource.name }}</h1>
+                    <div class="d-flex flex-lg-row flex-column align-items-baseline justify-content-between column-gap-4 row-gap-3 w-100">
+                        <h1 class="text-break mb-0">{{ resource.name }}</h1>
+                        {% block inline_post_main_heading_content %}{% endblock inline_post_main_heading_content %}
+                    </div>
                     {% if 'shortName' in resource.json and resource.json.shortName %}
                     <span class="text-body-secondary">({{ resource.json.shortName }})</span>
                     {% endif %}
                 </div>
+                {% block pre_last_modified_date_content %}{% endblock pre_last_modified_date_content %}
                 <div class="text-body-secondary">
                     Last updated on {{ scientific_metadata_last_modification_date_parsed|date:'M jS, Y' }}
                     {% block inline_post_last_modified_date_content %}{% endblock inline_post_last_modified_date_content %}
