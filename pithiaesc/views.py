@@ -23,7 +23,7 @@ from ontology.services import (
     OntologyCategoryMetadataService,
 )
 from pithiaesc.settings import BASE_DIR
-from user_management.services import clear_user_data_from_session, CREATION_URL_BASE
+from user_management.services import clear_user_data_from_session
 
 # Initialise environment variables
 env = environ.Env()
@@ -59,7 +59,6 @@ def index(request):
         })
     return render(request, 'index.html', {
         'title': 'PITHIA e-Science Centre',
-        'create_institution_url': CREATION_URL_BASE,
         'help_content_dicts': help_content_dicts,
         'data_collection_counts_by_fois': data_collection_counts_by_fois,
         'total_data_collection_count': total_data_collection_count,

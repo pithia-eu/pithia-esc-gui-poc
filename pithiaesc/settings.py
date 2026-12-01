@@ -108,6 +108,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'user_management.context_processors.user_management_processor',
             ],
             'libraries': {
                 'project_tags': 'utils.templatetags.project_tags'
