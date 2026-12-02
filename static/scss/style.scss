@@ -221,13 +221,28 @@ a.dropdown-item:focus-visible,
 }
 
 /* Link styles - custom elements */
-.card-menu a {
+a.box-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--bs-border-radius);
     text-decoration: none;
+    text-align: center;
+    word-break: keep-all;
+    hyphens: auto;
+    overflow: hidden;
+    padding: 1rem;
+    color: var(--pithia-blue-2);
+    text-decoration-color: var(--pithia-blue-2);
+    border: 2px solid var(--bs-border-color);
+    min-height: 8rem;
 }
 
-.card-menu a:hover,
-.card-menu a:focus-visible {
+a.box-link:hover,
+a.box-link:focus-visible,
+a.box-link:active {
     text-decoration: underline;
+    border-color: var(--pithia-blue);
 }
 
 .sidemenu li a {
@@ -426,12 +441,6 @@ summary.summary-marker-baseline::before {
 
 [type="a"] {
     list-style: paren-lower-alpha;
-}
-
-/* .card-menu, .list-group combinators */
-h1 + .card-menu,
-h2 + .card-menu {
-    margin-top: 1.5rem;
 }
 
 h1 + .list-group {
@@ -650,49 +659,84 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
         var(--bs-border-style);
 }
 
-/* || Card menu */
+/* || Box link grid */
 
-.card-menu {
+.box-link-grid {
     display: grid;
     gap: 1.25rem;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     grid-auto-rows: 1fr;
-}
-
-.card-menu li {
-    /* Positioned relative to position the help buttons! */
-    position: relative;
-    overflow: hidden;
-}
-
-.card-menu a.card {
-    display: flex;
-    align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-    font-size: 1em;
-    text-align: center;
-    word-break: keep-all;
-    hyphens: auto;
-    overflow: hidden;
-    padding: 1rem;
+    justify-self: center;
 }
 
-.card-menu a.card {
-    color: var(--pithia-blue-2);
-    text-decoration-color: var(--pithia-blue-2);
-    border: 2px solid var(--bs-border-color);
-    min-height: 8rem;
-}
-
-.card-menu a.card:hover,
-.card-menu a.card:focus-visible,
-.card-menu a.card:active {
-    border-color: var(--pithia-blue);
+.box-link-grid-even {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
 }
 
 /* || Home page */
+
+.home-page-layout {
+    display: grid;
+    grid-template-areas:
+        "dcs"
+        "wfs"
+        "sds"
+        "ont"
+        "hlp"
+        "mng"
+        "isn"
+        "dbd"
+        "foi";
+    grid-auto-columns: auto;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 2em;
+}
+
+.home-page-layout__contents {
+    grid-area: content;
+    display: contents;
+}
+
+.home-page-layout__data-collections {
+    grid-area: dcs;
+}
+
+.home-page-layout__workflows {
+    grid-area: wfs;
+}
+
+.home-page-layout__static-datasets {
+    grid-area: sds;
+}
+
+.home-page-layout__ontology-and-model {
+    grid-area: ont;
+}
+
+.home-page-layout__reg-help {
+    grid-area: hlp;
+}
+
+.home-page-layout__reg-management {
+    grid-area: mng;
+}
+
+.home-page-layout__institutions {
+    grid-area: isn;
+}
+
+.home-page-layout__dashboard {
+    grid-area: dbd;
+}
+
+.home-page-layout__dashboard img {
+    content: url("/static/map_nodes.png");
+}
+
+.home-page-layout__fois {
+    grid-area: foi;
+}
 
 /* Home page - section */
 .section-hm {
@@ -716,30 +760,35 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     max-height: 100%;
 }
 
-.list-foi-search {
+.foi-search-list-wrapper {
+    position: relative;
+    flex-grow: 1;
+}
+
+.foi-search-list {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     row-gap: 0.25rem;
 }
 
-.list-foi-search button {
+.foi-search-list button {
     border: var(--bs-border-width) var(--bs-border-style) transparent;
     background-color: var(--bs-tertiary-bg);
     font-size: var(--fs-sm);
     text-decoration: none;
 }
 
-.list-foi-search button:hover,
-.list-foi-search button:focus,
-.list-foi-search button:active {
+.foi-search-list button:hover,
+.foi-search-list button:focus,
+.foi-search-list button:active {
     border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
     background-color: rgba(var(--bs-tertiary-bg-rgb), 0.5);
 }
 
-.list-foi-search button:hover :not(:last-child),
-.list-foi-search button:focus :not(:last-child),
-.list-foi-search button:active :not(:last-child) {
+.foi-search-list button:hover :not(:last-child),
+.foi-search-list button:focus :not(:last-child),
+.foi-search-list button:active :not(:last-child) {
     text-decoration: underline;
 }
 
@@ -748,15 +797,8 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     padding-top: 0.25rem;
 }
 
-/* Home page - card menu variant */
-.card-menu.card-menu-hm {
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 0;
-}
-
-.card-menu.card-menu-hm a.card {
+/* Home page - box link variants */
+.home-page-layout a.box-link {
     color: var(--bs-body-color);
     text-decoration-color: var(--bs-body-color);
     flex-direction: column;
@@ -764,106 +806,73 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     font-size: var(--fs-xs);
 }
 
-.card-menu.card-menu-hm a.card:hover,
-.card-menu.card-menu-hm a.card:focus-visible,
-.card-menu.card-menu-hm a.card:active {
+.home-page-layout a.box-link:hover,
+.home-page-layout a.box-link:focus-visible,
+.home-page-layout a.box-link:active {
     color: var(--pithia-blue);
     text-decoration-color: var(--pithia-blue);
     text-decoration: none;
 }
 
-.card-menu.card-menu-hm a.card svg {
+.home-page-layout a.box-link svg {
     flex-shrink: 0;
     width: 1.5rem;
     height: 1.5rem;
 }
 
-/* When quick help button is in card menu */
-.card-menu li .btn-card-help-dialog {
+/* || Quick help button */
+/* Quick help - box link button */
+.quick-help-btn {
     position: absolute;
-    width: auto;
-    height: auto;
     right: 0rem;
     top: 0.5rem;
+    width: auto;
+    height: auto;
+    color: var(--bs-gray-500);
+    background-color: transparent;
+    border: none;
     border-top-left-radius: 50%;
     border-bottom-left-radius: 50%;
-    padding: 0.25rem;
+    cursor: pointer;
 }
 
-.card-menu li .btn-card-help-dialog:hover,
-.card-menu li .btn-card-help-dialog:focus-visible {
+.quick-help-btn:hover,
+.quick-help-btn:focus-visible {
     background-color: var(--pithia-blue);
 }
 
-.card-menu li .btn-card-help-dialog:hover svg:first-child,
-.card-menu li .btn-card-help-dialog:focus-visible svg:first-child {
+.quick-help-btn:hover i,
+.quick-help-btn:focus-visible i {
     display: inline;
     color: white;
 }
 
-.card-menu li .btn-card-help-dialog:hover svg:nth-child(2),
-.card-menu li .btn-card-help-dialog:focus-visible svg:nth-child(2) {
-    display: none;
+.quick-help-btn-tooltip {
+    --bs-tooltip-bg: var(--bs-light-bg-subtle);
+    --bs-tooltip-color: var(--bs-light-emphasis);
 }
 
-.card-menu li .card-facade {
+.quick-help-wrapper {
+    /* Positioned relative to position the help buttons! */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.quick-help-wrapper .quick-help-facade {
     position: absolute;
     inset: 0;
     opacity: 0;
     pointer-events: none;
 }
 
-.card-menu li:has(.btn-card-help-dialog:hover) .card-facade,
-.card-menu li:has(.btn-card-help-dialog:focus-visible) .card-facade {
+.quick-help-wrapper:has(.quick-help-btn:hover) .quick-help-facade,
+.quick-help-wrapper:has(.quick-help-btn:focus-visible) .quick-help-facade {
     opacity: 60%;
 }
 
-/* Home page, card menu - interactive help */
-.btn-card-help-dialog,
-.btn-card-help-dialog .btn-icon-container {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 1.5rem;
-}
-
-.btn-card-help-dialog {
-    color: var(--bs-gray-500);
-    cursor: pointer;
-    padding: 0;
-    background-color: transparent;
-    border: none;
-}
-
-.btn-card-help-dialog .btn-icon-container {
-    position: relative;
-}
-
-.btn-card-help-dialog .btn-icon-container svg {
-    position: absolute;
-    left: 0;
-    top: 0;
-}
-
-.btn-card-help-dialog-tooltip {
-    --bs-tooltip-bg: var(--bs-light-bg-subtle);
-    --bs-tooltip-color: var(--bs-light-emphasis);
-}
-
-/* When quick help button is not in card menu */
-.btn-card-help-dialog svg:nth-child(2) {
-    display: none;
-}
-
-.btn-card-help-dialog:hover svg:first-child,
-.btn-card-help-dialog:focus-visible svg:first-child {
-    display: none;
-}
-
-.btn-card-help-dialog:hover svg:nth-child(2),
-.btn-card-help-dialog:focus-visible svg:nth-child(2) {
-    display: inline;
-}
-
+/* Quick help - Help dialog */
 .help-dialog {
     width: 30rem;
 }
@@ -2046,6 +2055,17 @@ ul.tree ul {
     .resource-detail-aside #related-aside-section li {
         font-size: 1rem;
     }
+
+    // Home page
+    .home-page-layout {
+        grid-template-areas:
+            "dcs dcs dcs dcs wfs wfs dbd dbd"
+            "dcs dcs dcs dcs wfs wfs dbd dbd"
+            "sds sds sds sds sds sds foi foi"
+            "ont ont ont ont ont ont foi foi"
+            "hlp hlp hlp hlp hlp hlp .   .  "
+            "mng mng mng isn isn isn .   .  ";
+    }
 }
 
 /* lg-width screens */
@@ -2133,6 +2153,43 @@ ul.tree ul {
     .end-nav-item {
         border-inline-start: var(--bs-border-style) var(--bs-border-width) var(--bs-border-color);
     }
+
+    .foi-search-list {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    // Home page
+    .home-page-layout {
+        grid-template-areas:
+            "dcs dcs dcs dcs dbd dbd"
+            "dcs dcs dcs dcs dbd dbd"
+            "wfs wfs wfs wfs foi foi"
+            "sds sds sds sds foi foi"
+            "ont ont ont ont .   .  "
+            "hlp hlp hlp hlp .   .  "
+            "mng mng isn isn .   .  ";
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    // Home page
+    .home-page-layout {
+        grid-template-areas:
+            "dcs dcs dcs dcs wfs wfs"
+            "dcs dcs dcs dcs wfs wfs"
+            "sds sds sds sds sds sds"
+            "ont ont ont ont ont ont"
+            "hlp hlp hlp hlp hlp hlp"
+            "mng mng isn isn isn isn"
+            "dbd dbd dbd dbd dbd dbd"
+            "foi foi foi foi foi foi";
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
 }
 
 /* md-width screens */
@@ -2195,20 +2252,6 @@ ul.tree ul {
         ) {
         max-width: 15rem;
     }
-
-    .card-menu {
-        grid-template-columns: repeat(auto-fit, 12rem);
-    }
-
-    .card-menu-guides {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .card-menu-guides li {
-        width: 12rem;
-    }
 }
 
 /* sm-width screens */
@@ -2251,13 +2294,22 @@ ul.tree ul {
     #result-times-table {
         font-size: 1rem;
     }
+
+    // Box link grid
+    .box-link-grid {
+        grid-template-columns: repeat(auto-fit, 12rem);
+    }
+
+    .box-link-grid-even {
+        grid-template-columns: repeat(
+            auto-fit,
+            12rem
+            12rem
+        ) !important;
+    }
 }
 
 @media (min-width: 450px) and (max-width: 576px) {
-    .card-menu a {
-        padding: 1rem 1.25rem;
-    }
-
     .ontology-browser-terms ul.tree {
         --list-item-left-padding: 0.75em;
     }
@@ -2381,10 +2433,6 @@ ul.tree ul {
 @media (pointer: coarse) {
     .tree-search-terms .form-check {
         padding-block: 0.25rem;
-    }
-
-    .card-menu .card .btn-card-help-dialog {
-        padding: 0.5rem;
     }
 
     summary.data-collection-category {
@@ -2516,6 +2564,7 @@ ul.tree ul {
 }
 
 /* || Dark mode styles */
+
 $color-mode-type: data;
 
 @include color-mode(dark) {
@@ -2554,6 +2603,10 @@ $color-mode-type: data;
     /* Tom select - dark mode styles */
     .ts-control input::placeholder {
         color: var(--bs-secondary-color);
+    }
+
+    .home-page-layout__dashboard img {
+        content: url("/static/map_nodes__dark.png");
     }
 
     // Dark mode - media queries

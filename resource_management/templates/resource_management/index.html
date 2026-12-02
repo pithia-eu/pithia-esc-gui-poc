@@ -14,19 +14,19 @@
         {% endif %}
     </p>
 </hgroup>
-<ul class="card-menu list-unstyled">
+<ul class="list-unstyled box-link-grid justify-content-start">
     <li>
-        <a href="{% url 'resource_management:data_collection_related_metadata_index' %}" class="card">
+        <a href="{% url 'resource_management:data_collection_related_metadata_index' %}" class="box-link">
             {{ data_collection_related_index_page_title }}
         </a>
     </li>
     <li>
-        <a href="{% url 'resource_management:static_dataset_related_metadata_index' %}" class="card">
+        <a href="{% url 'resource_management:static_dataset_related_metadata_index' %}" class="box-link">
             Static Dataset-related Metadata
         </a>
     </li>
     <li>
-        <a href="{% url 'resource_management:workflows' %}" class="card">
+        <a href="{% url 'resource_management:workflows' %}" class="box-link">
             Workflows
         </a>
     </li>
