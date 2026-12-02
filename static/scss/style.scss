@@ -732,6 +732,7 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
 
 .home-page-layout__dashboard img {
     content: url("/static/map_nodes.png");
+    max-width: 100%;
 }
 
 .home-page-layout__fois {
