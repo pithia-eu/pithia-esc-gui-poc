@@ -255,11 +255,39 @@ def choose_institution_for_login_session(request):
 
 @login_session_institution_required
 def list_users_in_current_institution(request):
-    institution_id = get_institution_id_for_login_session(request.session)
-    members = sorted(get_members_without_admins_by_institution_id(institution_id), key=lambda d: d['name'])
-    admins = sorted(get_admins_by_institution_id(institution_id), key=lambda d: d['name'])
+    def create_members_table_data(institution_id):
+        """Creates a dict of an institution's users for displaying
+        in a members table (including both admins and members).
+        """
+        result = {}
+        for admin in get_admins_by_institution_id(institution_id):
+            result.update({
+                admin['edu_person_unique_id']: {
+                    **admin,
+                    'entitlement': 'admin',
+                }
+            })
+        for member in get_members_without_admins_by_institution_id(institution_id):
+            if member['edu_person_unique_id'] in result:
+                continue
+            result.update({
+                member['edu_person_unique_id']: {
+                    **member,
+                    'entitlement': 'member',
+                }
+            })
+        result = {
+            k: v
+            for k, v in sorted(
+                result.items(),
+                key=lambda item: item[1].get('name', '')
+            )
+        }
+        return result
+
     return render(request, 'user_management/list_institution_members.html', {
-        'title': 'Member Entitlements',
-        'admins': admins,
-        'members': members,
+        'title': 'Members',
+        'table_data': create_members_table_data(
+            get_institution_id_for_login_session(request.session)
+        ),
     })
