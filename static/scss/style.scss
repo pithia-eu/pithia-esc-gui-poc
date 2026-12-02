@@ -181,7 +181,7 @@ a.header-logo-link:focus-visible {
     text-decoration: underline;
 }
 
-.manage-registrations-nav-item {
+.end-nav-item {
     border-inline-start: none;
 }
 
@@ -2129,7 +2129,7 @@ ul.tree ul {
         contain: size;
     }
 
-    .manage-registrations-nav-item {
+    .end-nav-item {
         border-inline-start: var(--bs-border-style) var(--bs-border-width) var(--bs-border-color);
     }
 }
