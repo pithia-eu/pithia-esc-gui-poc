@@ -303,6 +303,7 @@ a.external-link::after {
     background-color: currentColor;
     width: 0.85em;
     height: 0.85em;
+    flex-shrink: 0;
 }
 
 a.external-link:not(a.icon-link)::after {
