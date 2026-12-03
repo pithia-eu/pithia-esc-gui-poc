@@ -8,7 +8,7 @@
         <ul class="mt-2 mb-0" style="list-style-type: disc;">
             {% for resource in resource_list %}
             <li class="related-metadata-list-item py-1 {% if forloop.last %}pb-0{% endif %}">
-                <a href="{{ resource.get_absolute_url }}" class="link-underline-by-default">{{ resource.name }}</a>
+                <a href="{{ resource.get_absolute_url }}">{{ resource.name }}</a>
             </li>
             {% endfor %}
         </ul>

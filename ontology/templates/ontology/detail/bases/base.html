@@ -81,17 +81,19 @@
                 {% if registrations %}
                 <section>
                     <h3 class="fs-base-2 fw-semibold">{{ category|title }}</h3>
-                    <ul class="list-group list-group-flush">
-                        {% for registration in registrations %}
-                        <li class="list-group-item px-0">
-                            {% if registration.get_absolute_url %}
-                            <a href="{{ registration.get_absolute_url }}">{{ registration.name|default:registration.pk }}</a>
-                            {% else %}
-                            {{ registration.name|default:registration.pk }}
-                            {% endif %}
-                        </li>
-                        {% endfor %}
-                    </ul>
+                    <nav>
+                        <ul class="list-group list-group-flush">
+                            {% for registration in registrations %}
+                            <li class="list-group-item px-0">
+                                {% if registration.get_absolute_url %}
+                                <a href="{{ registration.get_absolute_url }}">{{ registration.name|default:registration.pk }}</a>
+                                {% else %}
+                                {{ registration.name|default:registration.pk }}
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </nav>
                 </section>
                 {% endif %}
                 {% endfor %}

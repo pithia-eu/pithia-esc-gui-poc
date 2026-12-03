@@ -33,56 +33,58 @@
 {% endif %}
 {% endblock resource_count %}
 {% block resource_list_outer %}
-{% for iri, static_dataset_category in static_dataset_category_properties_by_iri.items %}
-{% if iri == 'other' and not static_dataset_category.entries %}
-{% else %}
-{% with section_name=static_dataset_category.name.split|join:'-'|lower %}
-<section id="{{ section_name }}-section" class="category-section border-top py-4 {% if forloop.counter0 == 0 %}mt-3{% endif %}">
-    <h2 id="{{ section_name }}-heading" class="fs-3 mt-3 mb-3">
-        {{ static_dataset_category.name }}
-    </h2>
-    {% if static_dataset_category.definition %}
-    {# Static dataset category definitions are expandable/collapsible in case there is a lot of text #}
-    <div class="mb-2">
-        {% with forloop_counter_str=forloop.counter|stringformat:'s' static_dataset_category_definition_paragraphs=static_dataset_category.definition|wrap_in_list_if_dict %}
-        {% with text_block_id='static-dataset-category-definition-'|add:forloop_counter_str text_block_paragraphs=static_dataset_category_definition_paragraphs line_clamp_number='4' %}
-        {% with expand_btn_type='sm btn-link' expand_btn_top_margin='mt-0' expand_btn_text='Show more...' %}
-        {% include 'utils/expandable_text_block.html' %}
-        {% endwith %}
-        {% endwith %}
-        {% endwith %}
-    </div>
-    {% endif %}
-
-    {% with entries=static_dataset_category.entries %}
-    {% if not entries %}
-    <div class="card border text-body-secondary mt-4 mb-0">
-        <div class="card-body">No entries.</div>
-    </div>
+<nav>
+    {% for iri, static_dataset_category in static_dataset_category_properties_by_iri.items %}
+    {% if iri == 'other' and not static_dataset_category.entries %}
     {% else %}
-    <p class="text-secondary-emphasis entry-count mb-3">
-        {% if entries|length == 1 %}
-        {{ entries|length }} Entry
-        {% else %}
-        {{ entries|length }} Entries
-        {% endif %}
-        <span class="text-body-secondary hidden-entry-count"></span>
-    </p>
-    <div class="border rounded mt-2">
-        <ul class="list-group list-group-flush rounded tree-static-dataset-entry mb-0">
-            {% for static_dataset_entry in static_dataset_category.entries %}
-            {% with entry_id=static_dataset_entry.id|lower %}
-            <li id="list-item-{{ entry_id }}" class="list-group-item static-dataset-entry-list-item p-3">
-                {% include 'browse/static_dataset_entry_list_item_content.html' %}
-            </li>
+    {% with section_name=static_dataset_category.name.split|join:'-'|lower %}
+    <section id="{{ section_name }}-section" class="category-section border-top py-4 {% if forloop.counter0 == 0 %}mt-3{% endif %}">
+        <h2 id="{{ section_name }}-heading" class="fs-3 mt-3 mb-3">
+            {{ static_dataset_category.name }}
+        </h2>
+        {% if static_dataset_category.definition %}
+        {# Static dataset category definitions are expandable/collapsible in case there is a lot of text #}
+        <div class="mb-2">
+            {% with forloop_counter_str=forloop.counter|stringformat:'s' static_dataset_category_definition_paragraphs=static_dataset_category.definition|wrap_in_list_if_dict %}
+            {% with text_block_id='static-dataset-category-definition-'|add:forloop_counter_str text_block_paragraphs=static_dataset_category_definition_paragraphs line_clamp_number='4' %}
+            {% with expand_btn_type='sm btn-link' expand_btn_top_margin='mt-0' expand_btn_text='Show more...' %}
+            {% include 'utils/expandable_text_block.html' %}
             {% endwith %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+            {% endwith %}
+            {% endwith %}
+        </div>
+        {% endif %}
+    
+        {% with entries=static_dataset_category.entries %}
+        {% if not entries %}
+        <div class="card border text-body-secondary mt-4 mb-0">
+            <div class="card-body">No entries.</div>
+        </div>
+        {% else %}
+        <p class="text-secondary-emphasis entry-count mb-3">
+            {% if entries|length == 1 %}
+            {{ entries|length }} Entry
+            {% else %}
+            {{ entries|length }} Entries
+            {% endif %}
+            <span class="text-body-secondary hidden-entry-count"></span>
+        </p>
+        <div class="border rounded mt-2">
+            <ul class="list-group list-group-flush rounded tree-static-dataset-entry mb-0">
+                {% for static_dataset_entry in static_dataset_category.entries %}
+                {% with entry_id=static_dataset_entry.id|lower %}
+                <li id="list-item-{{ entry_id }}" class="list-group-item static-dataset-entry-list-item p-3">
+                    {% include 'browse/static_dataset_entry_list_item_content.html' %}
+                </li>
+                {% endwith %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% endwith %}
+    </section>
     {% endwith %}
-</section>
-{% endwith %}
-{% endif %}
-{% endfor %}
+    {% endif %}
+    {% endfor %}
+</nav>
 {% endblock resource_list_outer %}

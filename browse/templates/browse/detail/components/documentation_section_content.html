@@ -4,7 +4,7 @@
             <div class="d-inline mb-1">
                 <h3 class="d-inline fw-medium fs-6">
                     {% if documentation.online_resource %}
-                    <a href="{{ documentation.online_resource }}" class="link-underline-by-default">
+                    <a href="{{ documentation.online_resource }}">
                         {% if documentation.title %}{{ documentation.title }}{% else %}<i>{{ documentation.online_resource }}</i>{% endif %}</a>
                     {% else %}
                     {% if documentation.title %}

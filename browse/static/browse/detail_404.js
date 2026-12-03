@@ -11,11 +11,11 @@ export function enableHandleInfoPopover() {
             For more information, visit these articles:
             <ul class="mb-0">
                 <li>
-                    <a href="https://www.dona.net/handle-system" target="_blank" class="link-underline-by-default">
+                    <a href="https://www.dona.net/handle-system" target="_blank">
                     The Handle System</a>
                 </li>
                 <li>
-                    <a href="http://www.cnri.reston.va.us/home/cstr/handle-overview.html" target="_blank" class="link-underline-by-default">
+                    <a href="http://www.cnri.reston.va.us/home/cstr/handle-overview.html" target="_blank">
                     The Handle System: A Technical Overview</a>
                 </li>
             </ul>

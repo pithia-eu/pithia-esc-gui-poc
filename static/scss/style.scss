@@ -150,16 +150,36 @@ a {
     word-break: break-word;
 }
 
-a.text-body-secondary {
-    text-decoration-color: var(--bs-secondary-color) !important;
+a:hover,
+a:focus-visible,
+.btn-link:hover,
+.btn-link:focus-visible {
+    text-decoration: none;
 }
 
-a.text-body {
+a.link-body,
+.btn-link.link-body {
+    color: var(--bs-body-color) !important;
     text-decoration-color: var(--bs-body-color) !important;
 }
 
-/* Link styles - navigation elements */
-/* Header logo */
+a.link-body-secondary,
+.btn-link.link-body-secondary {
+    color: var(--bs-secondary-color) !important;
+    text-decoration-color: var(--bs-secondary-color) !important;
+}
+
+/* Link styles - general nav links */
+nav a {
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Link styles - header logo link */
 .header-logo {
     content: url("/static/pithia-logo.png");
 }
@@ -173,11 +193,18 @@ a.header-logo-link:focus-visible {
     text-decoration: underline;
 }
 
-/* Navbar links */
-.navbar .nav-item a.dropdown-toggle span:hover,
-.navbar .nav-item a.dropdown-toggle span:focus-visible,
+/* Link styles - navigation bar links */
+.navbar a.nav-link {
+    text-decoration: none;
+}
+
+.navbar a.nav-link:hover,
+.navbar a.nav-link:focus-visible,
 .navbar .nav-item a.dropdown-toggle:hover,
-.navbar .nav-item a.dropdown-toggle:focus-visible {
+.navbar .nav-item a.dropdown-toggle:focus-visible,
+.navbar a.dropdown-item:hover,
+.navbar a.dropdown-item:focus-visible,
+.navbar a.dropdown-item:active {
     text-decoration: underline;
 }
 
@@ -185,20 +212,39 @@ a.header-logo-link:focus-visible {
     border-inline-start: none;
 }
 
-/* Navbar, footer */
-a.nav-link {
-    text-decoration: none;
-}
-
-a.nav-link:hover,
-a.nav-link:focus-visible,
-.navbar .dropdown-menu .dropdown-item:hover,
-.navbar .dropdown-menu .dropdown-item:focus-visible {
-    text-decoration-color: white;
+/* Link styles - user menu links */
+.user-dropdown a:not(.icon-link) {
     text-decoration: underline;
 }
 
-/* Link styles - Bootstrap elements */
+.user-dropdown a:not(.icon-link):hover,
+.user-dropdown a:not(.icon-link):focus-visible {
+    text-decoration: none;
+}
+
+/* Link styles - footer links */
+footer a.nav-link {
+    text-decoration: none;
+}
+
+footer a.nav-link:hover,
+footer a.nav-link:focus-visible {
+    text-decoration: underline;
+}
+
+footer .nav-item:not(:has(button.dropdown-toggle)) {
+    padding-block: 0.5em;
+}
+
+footer .nav-item .nav-link {
+    padding-block: 0;
+}
+
+footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
+    border-inline-end: var(--bs-border-color) var(--bs-border-width) var(--bs-border-style);
+}
+
+/* Link styles - Bootstrap-specific */
 a.btn,
 a.badge,
 a.dropdown-item,
@@ -207,17 +253,18 @@ a.dropdown-item,
     text-decoration: none;
 }
 
-.metadata-server-url:not(.loading) .metadata-server-url-text.badge {
-    text-decoration: none;
-}
-
 a.dropdown-item:hover,
 a.dropdown-item:focus-visible,
+a.dropdown-item:active,
 .accordion-button a:hover,
 .accordion-button a:focus-visible,
 .list-group-item > a:hover,
 .list-group-item > a:focus-visible {
     text-decoration: underline;
+}
+
+.metadata-server-url:not(.loading) .metadata-server-url-text.badge {
+    text-decoration: none;
 }
 
 /* Link styles - custom elements */
@@ -245,17 +292,6 @@ a.box-link:active {
     border-color: var(--pithia-blue);
 }
 
-.sidemenu li a {
-    text-decoration: none;
-}
-
-.user-dropdown .dropdown-menu li a:hover,
-.user-dropdown .dropdown-menu li a:focus-visible,
-.user-dropdown .dropdown-menu li button:hover,
-.user-dropdown .dropdown-menu li button:focus-visible {
-    text-decoration: underline;
-}
-
 .ontology-server-url
     a.metadata-server-url-text:not(:hover, :focus-visible, :active) {
     text-decoration: underline dotted;
@@ -274,34 +310,6 @@ a.box-link:active {
 .metadata-server-url a.metadata-server-url-text:focus-visible,
 .metadata-server-url a.metadata-server-url-text:active {
     text-decoration: none;
-}
-
-/* Link styles - text decoration utility classes */
-a.link-plain-by-default,
-.btn-link.link-plain-by-default {
-    text-decoration: none !important;
-}
-
-a.link-plain-by-default:hover,
-a.link-plain-by-default:focus-visible,
-.btn-link.link-plain-by-default:hover,
-.btn-link.link-plain-by-default:focus-visible {
-    text-decoration: underline !important;
-}
-
-a.link-underline-by-default,
-.btn-link.link-underline-by-default,
-summary span.link-underline-by-default:not(.metadata-server-url-no-link .link-underline-by-default) {
-    text-decoration: underline !important;
-}
-
-a.link-underline-by-default:hover,
-a.link-underline-by-default:focus-visible,
-.btn-link.link-underline-by-default:hover,
-.btn-link.link-underline-by-default:focus-visible,
-summary span.link-underline-by-default:not(.metadata-server-url-no-link .link-underline-by-default):hover,
-summary span.link-underline-by-default:not(.metadata-server-url-no-link .link-underline-by-default):focus-visible {
-    text-decoration: none !important;
 }
 
 /* || External link styling */
@@ -458,10 +466,6 @@ h3.opblock-tag p {
     padding-right: 0.1rem;
 }
 
-.list-style-dash {
-    list-style: " -  ";
-}
-
 .sidemenu li {
     margin-bottom: 0.5rem;
 }
@@ -606,22 +610,6 @@ header .login-link {
     height: 1.2rem;
 }
 
-.institution-menu-dropdown .dropdown-menu.show {
-    width: max-content;
-}
-
-.btn-institution-member::after {
-    content: none;
-}
-
-.dropdown-institution-member .input-group {
-    width: max-content;
-}
-
-.dropdown-institution-member .input-group input {
-    width: fit-content;
-}
-
 /* || Breadcrumb */
 .breadcrumb-wrapper {
     margin-top: 1.5rem;
@@ -643,20 +631,6 @@ header .login-link {
 .breadcrumb-item + .breadcrumb-item::before {
     display: none;
     padding-top: 0.05rem;
-}
-
-/* Footer */
-footer .nav-item:not(:has(button.dropdown-toggle)) {
-    padding-block: 0.5em;
-}
-
-footer .nav-item .nav-link {
-    padding-block: 0;
-}
-
-footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
-    border-inline-end: var(--bs-border-color) var(--bs-border-width)
-        var(--bs-border-style);
 }
 
 /* || Box link grid */
@@ -738,28 +712,7 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     grid-area: foi;
 }
 
-/* Home page - section */
-.section-hm {
-    padding-block: 0;
-}
-
-/* Home page - card container */
-.card-hm-container .card-header {
-    text-align: center;
-    border-bottom: none;
-}
-
-.card-hm-container .card-header h2 {
-    font-size: var(--fs-base-2);
-    font-weight: var(--fw-semibold);
-    margin-bottom: 0;
-}
-
 /* Home page - feature of interest search section */
-.foi-hm-section .card-hm-container {
-    max-height: 100%;
-}
-
 .foi-search-list-wrapper {
     position: relative;
     flex-grow: 1;
@@ -790,11 +743,6 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
 .foi-search-list button:focus :not(:last-child),
 .foi-search-list button:active :not(:last-child) {
     text-decoration: underline;
-}
-
-/* Home page - management sections */
-.management-section-hm ul li + li {
-    padding-top: 0.25rem;
 }
 
 /* Home page - box link variants */
@@ -937,9 +885,6 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     grid-area: body;
 }
 
-.interaction-method-table td:first-child,
-.interaction-method-table td:nth-child(3),
-.interaction-method-table td:nth-child(4),
 .ontology-term-table td:first-child,
 .resource-property-table td:first-child {
     width: 20%;
@@ -994,19 +939,6 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
 
 #responsible-parties-top-section a {
     display: inline-flex;
-}
-
-.standard-identifier-list,
-.standard-identifier-list li {
-    display: inline;
-}
-
-.standard-identifier-list li::after {
-    content: ", ";
-}
-
-.standard-identifier-list li:last-child::after {
-    content: "";
 }
 
 .resource-detail-section {
@@ -1160,10 +1092,6 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
     display: none;
 }
 
-.bi-lg {
-    font-size: 1.6rem;
-}
-
 .col-lg-3 .resource-key-details {
     font-size: var(--fs-xs);
 }
@@ -1191,10 +1119,6 @@ footer .nav-item .nav-link:not(.nav-item:last-child .nav-link) {
 
 .resource-key-details tbody tr td:last-of-type {
     padding-left: 0.5rem;
-}
-
-.file-download-link svg {
-    transform: translateY(0.25em);
 }
 
 #resource-detail-url-top-section .url-text-wrapper {
@@ -1446,7 +1370,7 @@ section .keyword-list li:last-child:after {
 }
 
 .online-resource-files-list-wrapper.disabled
-    .online-resource-similar-names-error,
+.online-resource-similar-names-error,
 .online-resource-files-list-wrapper.disabled .online-resource-files-list {
     display: none !important;
 }
@@ -2095,10 +2019,6 @@ ul.tree ul {
         font-size: 1rem;
     }
 
-    .foi-hm-section {
-        contain: size;
-    }
-
     .end-nav-item {
         border-inline-start: var(--bs-border-style) var(--bs-border-width) var(--bs-border-color);
     }
@@ -2270,10 +2190,6 @@ ul.tree ul {
     }
 
     .user-dropdown .dropdown-menu {
-        max-width: 20rem;
-    }
-
-    .institution-menu-dropdown .dropdown-menu {
         max-width: 20rem;
     }
 }
