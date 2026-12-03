@@ -2172,7 +2172,7 @@ ul.tree ul {
             "ont ont ont ont .   .  "
             "hlp hlp hlp hlp .   .  "
             "mng mng isn isn .   .  ";
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(6, 1fr);
     }
 }
 
@@ -2188,7 +2188,7 @@ ul.tree ul {
             "mng mng isn isn isn isn"
             "dbd dbd dbd dbd dbd dbd"
             "foi foi foi foi foi foi";
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(6, 1fr);
     }
 }
 
