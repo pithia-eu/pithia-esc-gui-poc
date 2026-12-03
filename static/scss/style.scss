@@ -160,6 +160,10 @@ a.text-body {
 
 /* Link styles - navigation elements */
 /* Header logo */
+.header-logo {
+    content: url("/static/pithia-logo.png");
+}
+
 a.header-logo-link {
     text-decoration: none;
 }
@@ -167,10 +171,6 @@ a.header-logo-link {
 a.header-logo-link:hover,
 a.header-logo-link:focus-visible {
     text-decoration: underline;
-}
-
-.header-logo-dark {
-    display: none;
 }
 
 /* Navbar links */
@@ -2517,16 +2517,12 @@ ul.tree ul {
 $color-mode-type: data;
 
 @include color-mode(dark) {
+    .header-logo {
+        content: url("/static/pithia-logo-dark.png");
+    }
+
     .breadcrumb-item + .breadcrumb-item::before {
         content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-chevron-left" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg>');
-    }
-
-    .header-logo-light {
-        display: none;
-    }
-
-    .header-logo-dark {
-        display: inline;
     }
 
     .btn-clear {
