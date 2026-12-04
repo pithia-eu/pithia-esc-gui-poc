@@ -11,10 +11,15 @@
 {% with doi_name=resource.properties.doi_kernel_metadata.referent_doi_name %}
 {% if doi_name %}
 <div class="d-flex align-items-center flex-wrap row-gap-1 column-gap-1 fs-sm text-body-secondary pt-3">
-    <h2 class="d-inline fs-sm mb-0">DOI:</h2>
+    <h2 class="d-inline fs-sm mb-0">DOI</h2>
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
+            <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+        </svg>
+    </span>
     <p class="mb-0">
         {% with doi_url='https://doi.org/'|add:doi_name %}
-        <a href="{{ doi_url }}" class="link-body-secondary">{{ doi_url }}</a>
+        <a href="{{ doi_url }}" class="link-body-secondary">{{ doi_name }}</a>
         {% endwith %}
     </p>
 </div>
