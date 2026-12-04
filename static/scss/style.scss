@@ -1235,6 +1235,17 @@ section .keyword-list li:last-child:after {
     content: "";
 }
 
+.related-metadata-list {
+    display: grid;
+    grid-template-columns: auto;
+    grid-auto-rows: auto;
+    gap: 1.25rem;
+
+    @media (min-width: 36rem) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* || Resource management list pages */
 .resource-management-table td:first-child {
     width: 40%;
