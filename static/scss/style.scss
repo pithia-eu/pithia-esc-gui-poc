@@ -4,6 +4,24 @@
 
 // Default variable overrides
 $primary: #007bb1;
+// The rem breakpoints were converted from the
+// default Bootstrap breakpoints (that assumes
+// the font size is 16px). The rem breakpoints
+// should adapt better than the px breakpoints:
+// - xs: 0
+// - sm: 576px
+// - md: 768px
+// - lg: 992px
+// - xl: 1200px
+// - xxl: 1400px
+$grid-breakpoints: (
+    xs: 0,
+    sm: 36rem,
+    md: 48rem,
+    lg: 62rem,
+    xl: 75rem,
+    xxl: 87.5rem
+);
 
 // Required
 @import "../../node_modules/bootstrap/scss/variables";
@@ -1878,7 +1896,7 @@ ul.tree ul {
 
 /* || Media queries */
 /* xl-width screens */
-@media (min-width: 1200px) {
+@media (min-width: 75rem) {
     .table-dynamic thead {
         display: table-header-group;
     }
@@ -1942,7 +1960,7 @@ ul.tree ul {
 }
 
 /* lg-width screens */
-@media (min-width: 992px) {
+@media (min-width: 62rem) {
     .user-dropdown {
         text-align: end;
     }
@@ -2030,7 +2048,7 @@ ul.tree ul {
     }
 }
 
-@media (min-width: 992px) and (max-width: 1199px) {
+@media (min-width: 62rem) and (max-width: 74.999rem) {
     // Home page
     .home-page-layout {
         grid-template-areas:
@@ -2045,7 +2063,7 @@ ul.tree ul {
     }
 }
 
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 48rem) and (max-width: 61.999rem) {
     // Home page
     .home-page-layout {
         grid-template-areas:
@@ -2062,7 +2080,7 @@ ul.tree ul {
 }
 
 /* md-width screens */
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
     input[name="api_specification_url"]:not(
             #workflow-openapi-spec-url-update-form
                 input[name="api_specification_url"]
@@ -2124,7 +2142,7 @@ ul.tree ul {
 }
 
 /* sm-width screens */
-@media (min-width: 576px) {
+@media (min-width: 36rem) {
     .editor-layout {
         grid-template-areas:
             "header toc"
@@ -2178,13 +2196,13 @@ ul.tree ul {
     }
 }
 
-@media (min-width: 450px) and (max-width: 576px) {
+@media (min-width: 28.125rem) and (max-width: 36rem) {
     .ontology-browser-terms ul.tree {
         --list-item-left-padding: 0.75em;
     }
 }
 
-@media (min-width: 332px) {
+@media (min-width: 20.75rem) {
     .user-dropdown {
         display: block;
     }
@@ -2194,7 +2212,7 @@ ul.tree ul {
     }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 75rem) {
     /* Navbar */
     .navbar .dropdown-menu:not(.user-dropdown .dropdown-menu) {
         background: transparent;
@@ -2210,7 +2228,7 @@ ul.tree ul {
     }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 62rem) {
     .resource-detail-aside {
         border-left-width: 0 !important;
     }
@@ -2227,7 +2245,7 @@ ul.tree ul {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     /* Credit: Used this article as reference for dialog implementation:
     https://web.dev/articles/building/a-dialog-component#mobile_mega_dialog_styles */
     dialog {
@@ -2471,7 +2489,7 @@ $color-mode-type: data;
     }
 
     // Dark mode - media queries
-    @media (min-width: 768px) {
+    @media (min-width: 48rem) {
         .breadcrumb-item + .breadcrumb-item::before {
             content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="white" class="bi bi-chevron-right" viewBox="0 0 12 12"><path fill-rule="evenodd" d="M3.4845 1.2345a.375.375 90 01.531 0l4.5 4.5a.375.375 90 010 .531l-4.5 4.5a.375.375 90 01-.531-.531L7.7197 6 3.4845 1.7655a.375.375 90 010-.531z"/></svg>') !important;
         }
