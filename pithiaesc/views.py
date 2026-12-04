@@ -120,5 +120,5 @@ def support(request):
 
 def registration_help(request):
     return render(request, 'registration_help.html', {
-        'title': 'Registration Help',
+        'title': 'Registration Guides',
     })

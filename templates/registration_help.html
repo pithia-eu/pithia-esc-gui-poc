@@ -7,7 +7,12 @@
 {% block content %}
 <div class="row">
     <div class="col-lg-7">
-        <h1>Registration Help</h1>
+        <h1>Registration Guides</h1>
+        <p class="lead border-primary border-start border-3 ps-4 mt-4">
+            Guides providing background information and steps on how to register
+            a new account/institution with the e-Science Centre, and how to register
+            metadata with your institution.
+        </p>
         {# Re-use the PDF file symbol for all list items. #}
         <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
             <symbol id="file-earmark-pdf" viewBox="0 0 16 16">
@@ -33,12 +38,7 @@
                     <table class="table mb-0">
                         <thead>
                             <tr>
-                                <th class="w-50 px-3">
-                                    <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
-                                        <use href="#file-earmark-pdf"/>
-                                    </svg>
-                                    File
-                                </th>
+                                <th class="w-50 px-3">File</th>
                                 <th class="px-3">Version</th>
                                 <th class="px-3">Last Updated</th>
                             </tr>
@@ -46,8 +46,12 @@
                         <tbody>
                             <tr>
                                 <td class="border-bottom-0 px-3">
-                                    <a href="{% url 'user_registration_guide' %}" class="link-primary link-underline-opacity-0 link-underline-opacity-100-hover external-link">
-                                        User Registration Guide</a>
+                                    <a
+                                        href="{% url 'user_registration_guide' %}"
+                                        class="icon-link external-link">
+                                        <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
+                                            <use href="#file-earmark-pdf"/>
+                                        </svg>User Registration Guide</a>
                                 </td>
                                 <td class="border-bottom-0 px-3">1.2</td>
                                 <td class="border-bottom-0 px-3">October 20th, 2025</td>
@@ -79,12 +83,7 @@
                     <table class="table mb-0">
                         <thead>
                             <tr>
-                                <th class="w-50 px-3">
-                                    <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
-                                        <use href="#file-earmark-pdf"/>
-                                    </svg>
-                                    File
-                                </th>
+                                <th class="w-50 px-3">File</th>
                                 <th class="px-3">Version</th>
                                 <th class="px-3">Last Updated</th>
                             </tr>
@@ -92,24 +91,36 @@
                         <tbody>
                             <tr>
                                 <td class="px-3">
-                                    <a href="{% url 'data_collection_registration_guide' %}" class="link-primary link-underline-opacity-0 link-underline-opacity-100-hover external-link">
-                                        Data Collection Registration Guide</a>
+                                    <a
+                                        href="{% url 'data_collection_registration_guide' %}"
+                                        class="icon-link external-link">
+                                        <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
+                                            <use href="#file-earmark-pdf"/>
+                                        </svg>Data Collection Registration Guide</a>
                                 </td>
                                 <td class="px-3">0.5</td>
                                 <td class="px-3">December 23rd, 2022</td>
                             </tr>
                             <tr>
                                 <td class="px-3">
-                                    <a href="{% url 'workflow_registration_guide' %}" class="link-primary link-underline-opacity-0 link-underline-opacity-100-hover external-link">
-                                        Workflow Registration Guide</a>
+                                    <a
+                                        href="{% url 'workflow_registration_guide' %}"
+                                        class="icon-link external-link">
+                                        <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
+                                            <use href="#file-earmark-pdf"/>
+                                        </svg>Workflow Registration Guide</a>
                                 </td>
                                 <td class="px-3">1.1</td>
                                 <td class="px-3">October 20th, 2025</td>
                             </tr>
                             <tr>
                                 <td class="border-bottom-0 px-3">
-                                    <a href="{% url 'static_dataset_registration_guide' %}" class="link-primary link-underline-opacity-0 link-underline-opacity-100-hover external-link">
-                                        Static Dataset Registration Guide</a>
+                                    <a
+                                        href="{% url 'static_dataset_registration_guide' %}"
+                                        class="icon-link external-link">
+                                        <svg class="bi bi-file-earmark-pdf" aria-hidden="true">
+                                            <use href="#file-earmark-pdf"/>
+                                        </svg>Static Dataset Registration Guide</a>
                                 </td>
                                 <td class="border-bottom-0 px-3">1.2</td>
                                 <td class="border-bottom-0 px-3">October 20th, 2025</td>
