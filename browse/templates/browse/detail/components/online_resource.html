@@ -1,6 +1,6 @@
 {% load project_tags %}
-<div class="d-flex flex-column align-items-start row-gap-3">
-    <div class="d-flex flex-column align-items-start row-gap-2">
+<div class="d-flex flex-column align-items-start row-gap-4">
+    <div class="d-flex flex-column align-items-start row-gap-3">
         {# Online resource - name #}
         <h3 class="fs-6 fw-semibold border-start border-3 border-primary ps-3 mt-3 mb-0">
             {{ online_resource.name }}
@@ -19,7 +19,7 @@
         {% with forloop_counter_str=forloop.counter|stringformat:'s' %}
         {% with service_function_list_id='service-function-list-'|add:forloop_counter_str %}
         {% with service_functions=online_resource.service_functions %}
-        <div class="d-flex flex-column row-gap-1 align-items-start pt-3">
+        <div class="d-flex flex-column row-gap-1 align-items-start">
             {# Online resource - link #}
             {% if online_resource.linkage|is_email %}
             {% with online_resource_url='mailto:'|add:online_resource.linkage %}
@@ -63,7 +63,7 @@
     {% endwith %}
     {# Online resource - additional information #}
     {% if online_resource.protocol or online_resource.data_format %}
-    <details class="details-interaction-methods mt-2" name="details-collection-results">
+    <details class="details-interaction-methods" name="details-collection-results">
         <summary>
             <span class="fs-sm fw-semibold text-body-secondary">Additional details</span>
         </summary>
