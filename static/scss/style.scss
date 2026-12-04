@@ -356,6 +356,35 @@ a.external-link:not(a.icon-link)::after {
     display: none;
 }
 
+/* External link styling - responsive icon links in tables */
+table a.icon-link.external-link {
+    display: inline-block;
+
+    @media (min-width: 48rem) {
+        display: inline-flex;
+    }
+}
+
+table a.icon-link.external-link svg {
+    margin-inline-end: 0.375rem;
+
+    @media (min-width: 48rem) {
+        margin-inline-end: 0;
+    }
+}
+
+table a.icon-link.external-link::after {
+    margin-inline-start: 0.375rem;
+
+    @media (min-width: 48rem) {
+        margin-inline-start: 0;
+    }
+
+    @media (max-width: 47.999rem) {
+        transform: translateY(0.315em);
+    }
+}
+
 /* || Bootstrap custom elements */
 .btn-clear {
     @include button-variant(
