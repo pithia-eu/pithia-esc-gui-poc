@@ -65,21 +65,9 @@
                         <h2 id="resources-and-further-information" class="exclude-from-toc">Further Resources and Information</h2>
                     </summary>
                     <div class="d-flex flex-column">
-                        <section class="resource-detail-section">
-                            <h3>Resources</h3>
-                            <a
-                                href="{% url resource_download_url_name resource.id %}"
-                                id="metadata-file-link"
-                                class="btn btn-outline-dark icon-link">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-text" viewBox="0 0 16 16">
-                                    <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
-                                    <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>
-                                </svg>View Metadata File
-                            </a>
-                        </section>
                         {% block further_information_extra_sections %}{% endblock further_information_extra_sections %}
                         {% if property_table_dict.items|length > 0 %}
-                        <section>
+                        <section class="resource-detail-section">
                             <h3>More Properties</h3>
                             <div class="table-responsive">
                                 <table class="table table-hover resource-property-table">
@@ -115,26 +103,45 @@
                             </div>
                         </section>
                         {% endif %}
-                        <section id="metadata-information-section">
+                        <section id="metadata-information-section" class="resource-detail-section">
                             <h3>Metadata Information</h3>
-                            <div class="table-responsive rounded">
-                                <table class="table table-borderless resource-key-details mb-0 p-3">
+                            <div class="table-responsive rounded fs-sm">
+                                <table class="table table-borderless mb-0">
                                     <tbody>
                                         <tr>
-                                            <td class="bg-body-tertiary"><b>Editor</b></td>
-                                            <td class="bg-body-tertiary">{{ resource.institution_id|default:'Unknown' }}</td>
+                                            <th class="bg-body-tertiary pt-3 pb-2 px-4">File</th>
+                                            <td class="bg-body-tertiary pt-3 pb-2 px-4">
+                                                <a
+                                                    href="{% url resource_download_url_name resource.id %}"
+                                                    class="link-body-emphasis"
+                                                    style="overflow-wrap: break-word;">
+                                                    {{ resource.properties.localid }}.xml
+                                                </a>
+                                            </td>
                                         </tr>
                                         <tr>
-                                            <td class="bg-body-tertiary"><b>Version</b></td>
-                                            <td class="bg-body-tertiary">{{ resource.identifier.PITHIA_Identifier.version }}</td>
+                                            <th class="bg-body-tertiary pb-2 px-4">Editor</th>
+                                            <td class="bg-body-tertiary pb-2 px-4">
+                                                {{ resource.institution_id|default:'Unknown' }}
+                                            </td>
                                         </tr>
                                         <tr>
-                                            <td class="bg-body-tertiary"><b>Created</b></td>
-                                            <td class="bg-body-tertiary">{{ scientific_metadata_creation_date_parsed|date:'l jS N Y, H:i' }}</td>
+                                            <th class="bg-body-tertiary pb-2 px-4">Version</th>
+                                            <td class="bg-body-tertiary pb-2 px-4">
+                                                {{ resource.identifier.PITHIA_Identifier.version }}
+                                            </td>
                                         </tr>
                                         <tr>
-                                            <td class="bg-body-tertiary"><b>Last Modified</b></td>
-                                            <td class="bg-body-tertiary">{{ scientific_metadata_last_modification_date_parsed|date:'l jS N Y, H:i' }}</td>
+                                            <th class="bg-body-tertiary pb-2 px-4">Created</th>
+                                            <td class="bg-body-tertiary pb-2 px-4">
+                                                {{ scientific_metadata_creation_date_parsed|date:'l jS N Y, H:i' }}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-body-tertiary pb-3 px-4">Last Modified</th>
+                                            <td class="bg-body-tertiary pb-3 px-4">
+                                                {{ scientific_metadata_last_modification_date_parsed|date:'l jS N Y, H:i' }}
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
