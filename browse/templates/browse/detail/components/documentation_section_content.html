@@ -1,44 +1,57 @@
-<details class="details-documentation">
-    <summary class="summary-marker-baseline">
-        <span class="d-inline-flex flex-column">
-            <div class="d-inline mb-1">
-                <h3 class="d-inline fw-medium fs-6">
-                    {% if documentation.online_resource %}
-                    <a href="{{ documentation.online_resource }}">
-                        {% if documentation.title %}{{ documentation.title }}{% else %}<i>{{ documentation.online_resource }}</i>{% endif %}</a>
-                    {% else %}
-                    {% if documentation.title %}
-                    {{ documentation.title }}
-                    {% else %}
-                    <i class="text-body-secondary">Unnamed Documentation</i>
-                    {% endif %}
-                    {% endif %}
-                </h3>
-                {% if documentation.date %}
-                <span class="fs-sm text-body-secondary"> — {{ documentation.date|date:'Y' }}</span>
-                {% endif %}
-            </div>
-        </span>
-    </summary>
-    <div class="d-flex flex-column row-gap-2">
-        {% if documentation.other_documentation_details %}
-        <p class="text-body-secondary mb-0">{{ documentation.other_documentation_details }}</p>
-        {% endif %}
-        {% if documentation.date %}
-        <p class="fs-sm fw-medium text-body-secondary mb-0">
-            {% if documentation.date_type|cut:' '|lower == 'publicationdate' %}
-            Published {{ documentation.date|date:'SHORT_DATE_FORMAT' }}
-            {% else %}
-            {{ documentation.date|date }} ({{ documentation.date_type }})
-            {% endif %}
-        </p>
-        {% endif %}
-        {% if documentation.identifier %}
-        <div class="fs-sm">
-            <h4 class="d-inline fs-sm bg-body-secondary rounded p-1 px-2 mb-1">
-                {% if 'doi' in documentation.identifier|lower %}DOI{% else %}Identifier{% endif %}</h4>
-            <span class="text-wrap text-break">{{ documentation.identifier|urlize }}</span>
-        </div>
-        {% endif %}
+{% if documentation.online_resource %}
+{# Documentation title (urlised) #}
+<a
+    href="{{ documentation.online_resource }}"
+    class="external-link">
+    {% if documentation.title %}
+    {{ documentation.title }}
+    {% else %}
+    Documentation
+    {% endif %}</a>
+{% else %}
+{# Documentation title (non-urlised) #}
+{% if documentation.title %}
+{{ documentation.title }}
+{% else %}
+Documentation
+{% endif %}
+{% endif %}
+<div class="d-flex flex-column row-gap-2 fs-sm">
+    {# Authors (other documentation details) #}
+    {% load project_tags %}
+    {% if documentation.other_documentation_details %}
+    <div class="text-body-secondary">
+        {% with text_block_paragraphs=documentation.other_documentation_details|wrap_in_list_if_dict forloop_counter_str=forloop.counter|stringformat:'s' line_clamp_number=1 %}
+        {% with text_block_id='documentation-'|add:forloop_counter_str expand_btn_type='sm btn-link link-secondary' expand_btn_top_margin='mt-1' expand_btn_text='Expand details' %}
+        {% include 'utils/expandable_text_block.html' %}
+        {% endwith %}
+        {% endwith %}
     </div>
-</details>
+    {% endif %}
+    {% if documentation.date and documentation.identifier %}
+    {# Publication date and DOI/Identifier #}
+    <p class="fs-xs text-body-secondary text-wrap text-break mb-0">
+        {# Publication date #}
+        {% if documentation.date_type|cut:' '|lower == 'publicationdate' %}
+        {{ documentation.date|date:'M jS, Y' }}
+        {% else %}
+        {{ documentation.date|date }} ({{ documentation.date_type }})
+        {% endif %}
+        {# DOI / Identifier #}
+        <i class="bi bi-dot"></i>
+        <span class="text-body-secondary text-wrap text-break identifier-link">{{ documentation.identifier|urlize }}</span>
+    </p>
+    {% elif documentation.identifier %}
+    {# DOI / Identifier #}
+    <div class="text-wrap text-break identifier-link">{{ documentation.identifier|urlize }}</div>
+    {% elif documentation.date %}
+    {# Publication date #}
+    <p class="fs-xs text-body-secondary mb-0">
+        {% if documentation.date_type|cut:' '|lower == 'publicationdate' %}
+        {{ documentation.date|date:'M jS, Y' }}
+        {% else %}
+        {{ documentation.date|date }} ({{ documentation.date_type }})
+        {% endif %}
+    </p>
+    {% endif %}
+</div>
