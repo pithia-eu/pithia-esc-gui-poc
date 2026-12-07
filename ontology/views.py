@@ -175,6 +175,9 @@ class OntologyTermDetailView(TemplateView):
                 }
             ),
             'category': self.category,
+            'category_readable': _get_ontology_category_term_list_page_title_from_category(
+                self.category
+            ).replace(" Terms", ""),
             'registrations_referencing_ontology_term': self.get_registrations_referencing_ontology_term(),
             'ontology_index_page_breadcrumb_text': _ONTOLOGY_INDEX_PAGE_TITLE,
             'ontology_category_term_list_page_breadcrumb_text': _get_ontology_category_term_list_page_title_from_category(self.category),
