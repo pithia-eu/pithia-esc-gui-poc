@@ -960,14 +960,15 @@ header .login-link {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     grid-auto-rows: 1fr;
-    gap: 0.75rem;
+    column-gap: 0.75rem;
+    row-gap: 1.25rem;
     margin-block-end: 0;
 }
 
 #responsible-parties-top-section dl > div {
     display: flex;
     flex-direction: column;
-    row-gap: 0.1rem;
+    row-gap: 0.25rem;
 }
 
 #responsible-parties-top-section dd {
@@ -1070,7 +1071,6 @@ header .login-link {
 }
 
 #further-information-section .resource-detail-section:first-child {
-    border-top: none;
     padding-top: var(--resource-detail-section-padding);
 }
 
@@ -1137,35 +1137,6 @@ header .login-link {
 
 .btn-expand-resource-description.hidden {
     display: none;
-}
-
-.col-lg-3 .resource-key-details {
-    font-size: var(--fs-xs);
-}
-
-.resource-key-details {
-    padding-block: 0.5rem;
-}
-
-.resource-key-details tr:first-of-type td {
-    padding-top: 1.25rem;
-}
-
-.resource-key-details tr:last-of-type td {
-    padding-bottom: 1.25rem;
-}
-
-.resource-key-details td {
-    padding-block: 0.75rem;
-    padding-inline: 1rem;
-}
-
-.resource-key-details tbody tr td:first-of-type {
-    padding-right: 0.5rem;
-}
-
-.resource-key-details tbody tr td:last-of-type {
-    padding-left: 0.5rem;
 }
 
 #resource-detail-url-top-section .url-text-wrapper {
@@ -1527,10 +1498,6 @@ label.required::after {
     pointer-events: none;
     background-color: hsl(200, 20%, 80%) !important;
     animation: skeleton-loading 1s linear infinite alternate;
-}
-
-.resource-key-details td:has(.metadata-server-url.loading) {
-    max-width: min-content;
 }
 
 /* || Help page */
