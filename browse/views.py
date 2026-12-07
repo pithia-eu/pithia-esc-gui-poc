@@ -868,6 +868,7 @@ class DataCollectionDetailView(ResourceDetailView, OnlineResourcesViewMixin):
                 'relatedParty',
                 'subCollection',
                 'type',
+                'additionalMetadata',
             ]
         )
         return cleaned_property_table_dict

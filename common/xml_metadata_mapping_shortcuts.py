@@ -273,6 +273,31 @@ class DataCollectionXmlMappingShortcuts(
     def permissions(self):
         return self._get_elements_with_xpath_query('.//%s:permission/@%s:href' % (self.PITHIA_NSPREFIX_XPATH, NamespacePrefix.XLINK))
 
+    @property
+    def additional_metadata(self):
+        raw_metadata = self._get_elements_with_xpath_query('.//%s:additionalMetadata' % (self.PITHIA_NSPREFIX_XPATH))
+        result = []
+        for online_resource_element in raw_metadata:
+            result.append({
+                'name': self._get_first_element_value_or_blank_string_with_xpath_query(
+                    './/%s:CI_OnlineResource/%s:name/%s:CharacterString' % (
+                        NamespacePrefix.GMD,
+                        NamespacePrefix.GMD,
+                        NamespacePrefix.GCO,
+                    ),
+                    parent_element=online_resource_element
+                ),
+                'url': self._get_first_element_value_or_blank_string_with_xpath_query(
+                    './/%s:CI_OnlineResource/%s:linkage/%s:URL' % (
+                        NamespacePrefix.GMD,
+                        NamespacePrefix.GMD,
+                        NamespacePrefix.GMD,
+                    ),
+                    parent_element=online_resource_element
+                ),
+            })
+        return result
+
 
 class StaticDatasetEntryXmlMappingShortcuts(
         GmdUrlMetadataPropertiesMixin,

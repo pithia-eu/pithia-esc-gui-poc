@@ -61,6 +61,20 @@
 
 {# Appears in the further information disclosure widget #}
 {% block further_information_extra_sections %}
+{% if resource.properties.additional_metadata %}
+<section class="resource-detail-section">
+    <h3 id="additional-metadata" class="include-in-toc">Additional Resources</h3>
+    <ul>
+        {% for online_resource in resource.properties.additional_metadata %}
+        <li>
+            <a href="{{ online_resource.url }}">
+                {{ online_resource.name|default:online_resource.url }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
 {% if resource.properties.procedure %}
 <section class="resource-detail-section">
     <h3 id="procedure" class="include-in-toc">Procedure</h3>
