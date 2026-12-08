@@ -22,6 +22,7 @@
 {% include 'browse/detail/components/type_section_list.html' %}
 {% endwith %}
 {% endif %}
+{# Child Computations #}
 {% if resource.properties.child_computations %}
 <div class="mt-4">
     <details class="d-inline-block">
@@ -30,15 +31,17 @@
                 Child Computations <span class="text-body-secondary">({{ resource.properties.child_computations|length }})</span>
             </h2>
         </summary>
-        <ul class="list-group list-group-flush">
-            {% for child_computation_url in resource.properties.child_computations %}
-            <li class="list-group-item">
-                {% with value=child_computation_url %}
-                {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
-                {% endwith %}
-            </li>
-            {% endfor %}
-        </ul>
+        <nav>
+            <ul class="list-group list-group-flush">
+                {% for child_computation_url in resource.properties.child_computations %}
+                <li class="list-group-item">
+                    {% with value=child_computation_url %}
+                    {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
+                    {% endwith %}
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
     </details>
 </div>
 {% endif %}

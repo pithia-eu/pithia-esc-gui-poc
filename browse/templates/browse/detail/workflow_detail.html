@@ -8,7 +8,8 @@
 {% endblock breadcrumbs %}
 {% block pre_description_content %}
 <section class="resource-detail-section">
-    <div class="d-flex flex-column row-gap-3">
+    <div class="d-flex flex-column align-items-start row-gap-2">
+        {# Workflow run button #}
         <h2 id="run" class="mb-0">
             <a
                 href="{% url 'present:interact_with_workflow_through_api' workflow_id %}"
@@ -21,23 +22,26 @@
                 </svg>
             </a>
         </h2>
+        {# Data collections in workflow #}
         {% if resource.properties.data_collection_urls %}
-        <details>
-            <summary class="summary-marker-baseline mb-0">
+        <details class="workflow-data-collections">
+            <summary class="summary-hover rounded p-1 mb-0">
                 <h3 class="d-inline fs-6 fw-medium">
                     Data Collections in this Workflow
                     <span class="text-body-secondary fw-semibold">({{ resource.properties.data_collection_urls|length }})</span>
                 </h3>
             </summary>
-            <ul class="list-group list-group-flush bg-body-tertiary rounded px-3 py-2 mt-3">
-                {% for data_collection_url in resource.properties.data_collection_urls %}
-                <li class="list-group-item bg-transparent px-0">
-                    {% with value=data_collection_url %}
-                    {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
-                    {% endwith %}
-                </li>
-                {% endfor %}
-            </ul>
+            <nav>
+                <ul class="list-group list-group-flush mt-2">
+                    {% for data_collection_url in resource.properties.data_collection_urls %}
+                    <li class="list-group-item">
+                        {% with value=data_collection_url %}
+                        {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
+                        {% endwith %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </nav>
         </details>
         {% endif %}
     </div>
