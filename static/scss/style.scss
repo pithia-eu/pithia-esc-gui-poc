@@ -1227,6 +1227,10 @@ section .keyword-list li:last-child:after {
     content: "";
 }
 
+#metadata-information-section .metadata-file-link {
+    word-break: break-all;
+}
+
 .related-metadata-list {
     display: grid;
     grid-template-columns: auto;
