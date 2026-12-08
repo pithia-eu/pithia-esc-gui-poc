@@ -50,7 +50,11 @@
             </thead>
             <tbody>
                 {% for operational_mode in resource.properties.operational_modes %}
-                <tr>
+                <tr
+                    id="{{ operational_mode.id }}"
+                    {% if request.GET.operational_mode_id == operational_mode.id %}
+                    class="table-active"
+                    {% endif %}>
                     <td class="ps-0">
                         <div class="d-inline-flex flex-column">
                             {{ operational_mode.name }}
