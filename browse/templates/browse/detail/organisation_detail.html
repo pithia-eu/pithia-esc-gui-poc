@@ -1,17 +1,18 @@
 {% extends 'browse/detail/bases/detail_base.html' %}
 
 {# Appears inline after the main heading #}
-{% block inline_post_main_heading_content %}
-<a
-    href="https://esc.pithia.eu/dashboard/nodes/{{ resource.properties.short_name|lower }}#about"
-    class="btn btn-outline-dark btn-sm text-nowrap"
-    style="transform: translateY(-0.25em);">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-columns-gap" viewBox="0 0 16 16">
-        <path d="M6 1v3H1V1zM1 0a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm14 12v3h-5v-3zm-5-1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zM6 8v7H1V8zM1 7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm14-6v7h-5V1zm-5-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1z"/>
-    </svg>
-    View in Nodes Dashboard
-</a>
-{% endblock inline_post_main_heading_content %}
+{% block inline_post_metadata_type_line %}
+<div class="d-inline-block mb-1">
+    <i class="bi bi-dot text-body-secondary mx-1"></i>
+    <a
+        href="https://esc.pithia.eu/dashboard/nodes/{{ resource.properties.short_name|lower }}#about"
+        class="fs-sm link-body-secondary link-underline-opacity-0 link-underline-opacity-0-hover text-nowrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-columns-gap me-2" viewBox="0 0 16 16">
+            <path d="M6 1v3H1V1zM1 0a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm14 12v3h-5v-3zm-5-1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zM6 8v7H1V8zM1 7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm14-6v7h-5V1zm-5-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1z"/>
+        </svg>View in Nodes Dashboard
+    </a>
+</div>
+{% endblock inline_post_metadata_type_line %}
 
 {# Appears before the description #}
 {% block post_description_content %}

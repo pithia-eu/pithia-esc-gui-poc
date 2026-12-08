@@ -24,11 +24,15 @@
         <div class="metadata-detail-layout__header">
             <div class="resource-detail-top-section">
                 <div class="d-flex flex-column align-items-start row-gap-1 mb-2">
-                    <div class="d-flex flex-column-reverse align-items-start row-gap-1">
-                        <h1 class="text-break mb-0">{{ resource.name }}</h1>
-                        <div class="text-body-secondary">{{ resource.type_readable|title }}</div>
+                    <div class="d-flex flex-lg-row flex-column align-items-lg-baseline align-items-start justify-content-start column-gap-4 row-gap-3 w-100">
+                        <div class="d-flex flex-column-reverse align-items-start row-gap-1">
+                            <h1 class="text-break mb-0">{{ resource.name }}</h1>
+                            <div>
+                                <span class="text-body-secondary">{{ resource.type_readable|title }}</span>
+                                {% block inline_post_metadata_type_line %}{% endblock inline_post_metadata_type_line %}
+                            </div>
+                        </div>
                     </div>
-                    {% block inline_post_main_heading_content %}{% endblock inline_post_main_heading_content %}
                     {% if 'shortName' in resource.json and resource.json.shortName %}
                     <span class="text-body-secondary">({{ resource.json.shortName }})</span>
                     {% endif %}
