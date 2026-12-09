@@ -876,7 +876,7 @@ header .login-link {
     width: 30rem;
 }
 
-/* Home page, login alert - institution selection */
+/* || Home page, login alert - institution selection */
 .alert-institution-setting svg:first-child {
     width: 1.2rem;
     height: 1.2rem;
@@ -888,7 +888,7 @@ header .login-link {
     border-bottom: none;
 }
 
-/* || Metadata browsing - custom list styling */
+/* || Metadata browsing - data collection list group styling */
 .section-data-collection-list .list-group-item:nth-child(1 of :not(.d-none)) {
     border-top-left-radius: var(--bs-border-radius);
     border-top-right-radius: var(--bs-border-radius);
@@ -902,6 +902,10 @@ header .login-link {
 }
 
 /* Metadata browsing - TOC */
+.browse-toc-wrapper {
+    top: 2rem;
+}
+
 .browse-toc {
     min-width: 20rem;
 }
@@ -1977,7 +1981,7 @@ ul.tree ul {
     .metadata-detail-layout {
         grid-template-areas:
             "header toc"
-            "body toc";
+            "body   toc";
         grid-template-columns: minmax(0, 3fr) 1fr;
     }
 
@@ -2155,7 +2159,7 @@ ul.tree ul {
     .editor-layout {
         grid-template-areas:
             "header toc"
-            "body toc";
+            "body   toc";
         grid-template-columns: minmax(0, 3fr) 1.5fr;
     }
 
