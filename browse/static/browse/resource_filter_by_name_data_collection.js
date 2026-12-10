@@ -35,16 +35,16 @@ function syncResourceCount() {
 }
 
 const isListItemMatchingSearchConditions = (listItem, searchInputValue) => {
-    return splitSearchInputValueByWhitespace(searchInputValue).every(part =>
-        listItem
-            .querySelector("a")
-            .textContent
-            .toLowerCase()
-            .includes(part)
+    return searchInputValue.split(/\s+/).every(part =>
+        removeDiacritics(listItem.textContent)
+        .toLowerCase()
+        .includes(removeDiacritics(part).toLowerCase())
     )
 
-    function splitSearchInputValueByWhitespace(searchInputValue) {
-        return searchInputValue.toLowerCase().split(/\s+/);
+    function removeDiacritics(str) {
+        return str
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, "");
     }
 }
 
