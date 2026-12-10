@@ -462,12 +462,6 @@ details[open] > summary.summary-highlight {
     background-color: var(--bs-tertiary-bg);
 }
 
-summary.summary-marker-lg::before {
-    font-size: 2em;
-    padding-inline-end: 0.25em;
-    transform: translateY(-0.25em);
-}
-
 .resource-detail-top-section summary.summary-hover {
     display: inline-flex;
     padding: 0.5em 0.75em;
@@ -899,6 +893,12 @@ header .login-link {
     border-bottom-left-radius: var(--bs-border-radius);
     border-bottom-right-radius: var(--bs-border-radius);
     border-bottom: none;
+}
+
+.section-data-collection-list summary::before {
+    font-size: 2em;
+    padding-inline-end: 0.25em;
+    transform: translateY(-0.1em);
 }
 
 /* Metadata browsing - TOC */
