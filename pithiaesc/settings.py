@@ -109,6 +109,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'user_management.context_processors.user_management_processor',
+                'pithiaesc.context_processors.gtm_processor',
             ],
             'libraries': {
                 'project_tags': 'utils.templatetags.project_tags'
