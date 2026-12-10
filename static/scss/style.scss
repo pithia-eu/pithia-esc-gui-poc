@@ -883,19 +883,19 @@ header .login-link {
 }
 
 /* || Metadata browsing - data collection list group styling */
-.section-data-collection-list .list-group-item:nth-child(1 of :not(.d-none)) {
+.data-collection-list-section .list-group-item:nth-child(1 of :not(.d-none)) {
     border-top-left-radius: var(--bs-border-radius);
     border-top-right-radius: var(--bs-border-radius);
 }
 
-.section-data-collection-list
+.data-collection-list-section
     .list-group-item:nth-last-child(1 of :not(.d-none)) {
     border-bottom-left-radius: var(--bs-border-radius);
     border-bottom-right-radius: var(--bs-border-radius);
     border-bottom: none;
 }
 
-.section-data-collection-list summary::before {
+.data-collection-list-section summary::before {
     font-size: 2em;
     padding-inline-end: 0.25em;
     transform: translateY(-0.1em);

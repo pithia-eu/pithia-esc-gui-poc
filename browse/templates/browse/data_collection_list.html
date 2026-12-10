@@ -36,7 +36,7 @@ Unlike <a href="{% url 'browse:static_dataset_tree' %}">Static Datasets</a>, dat
 </section>
 {% for key, value in resources.items %}
 {% with section_name=key.split|join:'-'|lower %}
-<section id="{{ section_name }}-section" class="section-data-collection-list pb-0 mt-4">
+<section id="{{ section_name }}-section" class="data-collection-list-section pb-0 mt-4">
     {% if value %}
     <details open>
         <summary class="summary-marker-lg align-items-center data-collection-category" tabindex="-1">

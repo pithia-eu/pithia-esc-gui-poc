@@ -9,64 +9,92 @@ const resourceListCount = document.querySelector("#resource-list-count");
 const typeReadable = JSON.parse(document.querySelector("#type-readable").textContent);
 const typePluralReadable = JSON.parse(document.querySelector("#type-plural-readable").textContent);
 
-const dataCollectionTypeSections = Array.from(document.querySelectorAll(".section-data-collection-list"));
-const listItemsCategorised = dataCollectionTypeSections.reduce(categoriseDataCollectionListItemsByType, {});
-const listItems = document.querySelectorAll(".section-data-collection-list li");
+function getDataCollectionListSections() {
+    return Array.from(document.querySelectorAll(".data-collection-list-section"));
+}
 
-function updateResourceCount(numResourceCount) {
-    const resourceCountText = `${numResourceCount} ${(numResourceCount === 1) ? typeReadable : typePluralReadable}`;
+function getListItemsFromAllSections() {
+    return document.querySelectorAll(".data-collection-list-section li");
+}
+
+function getListItemsFromSection(section) {
+    return Array.from(
+        section.querySelectorAll(".data-collection-list-item")
+    );
+}
+
+function getNumberOfVisibleListItems() {
+    return Array.from(getListItemsFromAllSections())
+            .filter(listItem => !listItem.classList.contains("d-none"))
+            .length;
+}
+
+function syncResourceCount() {
+    const resourceCountText = `${getNumberOfVisibleListItems()} ${(getNumberOfVisibleListItems() === 1) ? typeReadable : typePluralReadable}`;
     return resourceListCount.textContent = resourceCountText;
 }
 
-function categoriseDataCollectionListItemsByType(accumulator, section) {
-    const dataCollectionListItemsInSection = Array.from(section.querySelectorAll(".data-collection-list-item"));
-    accumulator[section.id] = dataCollectionListItemsInSection;
-    return accumulator;
+const isListItemMatchingSearchConditions = (listItem, searchInputValue) => {
+    return splitSearchInputValueByWhitespace(searchInputValue).every(part =>
+        listItem
+            .querySelector("a")
+            .textContent
+            .toLowerCase()
+            .includes(part)
+    )
+
+    function splitSearchInputValueByWhitespace(searchInputValue) {
+        return searchInputValue.toLowerCase().split(/\s+/);
+    }
 }
 
-function searchDataCollectionListItemsForSection(searchInputValueParts, listItems) {
-    let numMatchesFoundInSection = 0;
-    listItems.forEach(listItem => {
-        const dataCollectionLink = listItem.querySelector("a");
-        if (searchInputValueParts.every(part => dataCollectionLink.textContent.toLowerCase().includes(part))) {
-            numMatchesFoundInSection += 1
-            return listItem.classList.remove("d-none");
-        }
-        return listItem.classList.add("d-none");
-    });
-    return numMatchesFoundInSection;
+function getSectionListItemsMatchingSearchConditions(section, searchInputValue) {
+    return getListItemsFromSection(section).filter(listItem => isListItemMatchingSearchConditions(
+        listItem,
+        searchInputValue
+    ));
 }
 
-function resetSearch() {
-    dataCollectionTypeSections.forEach(section => {
-        enableScrollContainerForSection(section);
-        section.classList.remove("d-none");
-    });
-    listItems.forEach(listItem => {
-        listItem.classList.remove("d-none");
-    });
-    updateResourceCount(listItems.length);
+function filterSectionListItems(section, searchInputValue) {
+    const filteredListItems = getSectionListItemsMatchingSearchConditions(
+        section,
+        searchInputValue
+    );
+    filteredListItems.forEach(listItem => listItem.classList.remove("d-none"));
+    const excludedListItems = getListItemsFromSection(section).filter(
+        listItem => !filteredListItems.includes(listItem)
+    );
+    excludedListItems.forEach(listItem => listItem.classList.add("d-none"));
 }
 
-function searchDataCollectionListItems(searchInputValue) {
-    const searchInputValueParts = searchInputValue.toLowerCase().split(/\s+/);
-    let totalMatchesFound = 0;
-    for (const sectionId in listItemsCategorised) {
-        const section = document.querySelector(`#${sectionId}`);
-        const sectionListItems = listItemsCategorised[sectionId];
-        const numMatchesFoundInSection = searchDataCollectionListItemsForSection(
-            searchInputValueParts,
-            sectionListItems
+function filterDataCollectionListSections(searchInputValue) {
+    for (const section of getDataCollectionListSections()) {
+        filterSectionListItems(
+            section,
+            searchInputValue
         );
-        if (numMatchesFoundInSection === 0) {
+        if (getSectionListItemsMatchingSearchConditions(
+                section,
+                searchInputValue
+            ).length === 0) {
             section.classList.add("d-none");
             continue;
         }
-        totalMatchesFound += numMatchesFoundInSection;
         section.classList.remove("d-none");
         disableScrollContainerForSection(section);
     }
-    updateResourceCount(totalMatchesFound);
+    syncResourceCount();
+}
+
+function resetSearch() {
+    getDataCollectionListSections().forEach(section => {
+        enableScrollContainerForSection(section);
+        section.classList.remove("d-none");
+    });
+    getListItemsFromAllSections().forEach(listItem => {
+        listItem.classList.remove("d-none");
+    });
+    syncResourceCount();
 }
 
 searchInput.addEventListener("input", () => {
@@ -74,12 +102,12 @@ searchInput.addEventListener("input", () => {
     if (searchInputValue.trim() === "") {
         return resetSearch();
     }
-    return searchDataCollectionListItems(searchInputValue);
+    return filterDataCollectionListSections(searchInputValue);
 });
 
 window.addEventListener("load", () => {
     const searchInputValue = searchInput.value;
     if (searchInputValue.trim() !== "") {
-        searchDataCollectionListItems(searchInputValue);
+        filterDataCollectionListSections(searchInputValue);
     }
 });
