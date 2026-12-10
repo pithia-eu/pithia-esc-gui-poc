@@ -1,3 +1,7 @@
+import {
+    isStringMatchingSearchConditions,
+} from "/static/browse/resource_filter_by_name_setup.js";
+
 const searchInput = document.querySelector("#resource-name-search");
 const categorySections = Array.from(document.querySelectorAll(".category-section"));
 const listItemsCategorised = categorySections.reduce(categoriseEntryListItemsByStaticDataset, {});
@@ -32,7 +36,10 @@ function searchDataSubsetListItems(searchInputParts, entryListItem, dataSubsetLi
     const hiddenDataSubsetListItems = [];
     for (const listItem of dataSubsetListItems) {
         const dataSubsetLink = listItem.querySelector(".data-subset-link");
-        const isMatchFoundInDataSubsetName = searchInputParts.every(part => dataSubsetLink.textContent.toLowerCase().includes(part)) ;
+        const isMatchFoundInDataSubsetName = isStringMatchingSearchConditions(
+            dataSubsetLink.textContent,
+            searchInputParts
+        );
         isMatchFoundInDataSubsetListItems = isMatchFoundInDataSubsetListItems || isMatchFoundInDataSubsetName;
         if (isMatchFoundInDataSubsetName) {
             listItem.classList.remove("d-none");
@@ -69,7 +76,10 @@ function searchStaticDatasetEntryListItems(searchInputParts, sectionId) {
             entryListItem,
             sectionObject[entryListItemId]
         );
-        isMatchFoundInEntryListItem = searchInputParts.every(part => entryLink.textContent.toLowerCase().includes(part)) || isMatchFoundInDataSubsetListItems;
+        isMatchFoundInEntryListItem = isStringMatchingSearchConditions(
+            entryLink.textContent,
+            searchInputParts
+        ) || isMatchFoundInDataSubsetListItems;
         isMatchFoundInSection = isMatchFoundInSection || isMatchFoundInEntryListItem;
         if (isMatchFoundInEntryListItem) {
             entryListItem.classList.remove("d-none");

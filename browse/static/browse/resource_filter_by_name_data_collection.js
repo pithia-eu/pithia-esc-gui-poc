@@ -2,6 +2,9 @@ import {
     disableScrollContainerForSection,
     enableScrollContainerForSection,
 } from "/static/browse/data_collection_list.js";
+import {
+    isStringMatchingSearchConditions,
+} from "/static/browse/resource_filter_by_name_setup.js";
 
 
 const searchInput = document.querySelector("#resource-name-search");
@@ -35,17 +38,10 @@ function syncResourceCount() {
 }
 
 const isListItemMatchingSearchConditions = (listItem, searchInputValue) => {
-    return searchInputValue.split(/\s+/).every(part =>
-        removeDiacritics(listItem.textContent)
-        .toLowerCase()
-        .includes(removeDiacritics(part).toLowerCase())
+    return isStringMatchingSearchConditions(
+        listItem.textContent,
+        searchInputValue.split(/\s+/)
     )
-
-    function removeDiacritics(str) {
-        return str
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, "");
-    }
 }
 
 function getSectionListItemsMatchingSearchConditions(section, searchInputValue) {
