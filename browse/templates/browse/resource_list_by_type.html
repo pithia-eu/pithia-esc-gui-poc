@@ -4,6 +4,7 @@
 {% block scripts %}
 {{ type_readable|json_script:'type-readable' }}
 {{ type_plural_readable|json_script:'type-plural-readable' }}
+<script src="https://cdn.jsdelivr.net/npm/lodash@4.18.1/lodash.min.js"></script>
 {% block extra_scripts %}
 <script src="{% static 'browse/resource_filter_by_name_default.js' %}" type="module"></script>
 {% endblock extra_scripts %}
