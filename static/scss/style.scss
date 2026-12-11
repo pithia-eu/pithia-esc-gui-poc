@@ -74,6 +74,10 @@ section {
     padding: 1rem 0;
 }
 
+p {
+    text-wrap: pretty;
+}
+
 /* Credit: Used this article as reference for dialog implementation:
 https://web.dev/articles/building/a-dialog-component */
 dialog {
@@ -903,15 +907,27 @@ header .login-link {
 
 /* Metadata browsing - TOC */
 .browse-toc-wrapper {
+    border-inline-start: 0;
     top: 2rem;
+
+    @media (min-width: 992px) {
+        border-inline-start: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+        padding-inline-start: 2.25rem;
+    }
 }
 
-.browse-toc {
-    min-width: 20rem;
+.browse-toc-wrapper > section {
+    padding-block-start: 0;
+}
+
+/* || Metadata browsing pages */
+.resource-list-layout {
+    gap: 1.5rem;
 }
 
 /* || Resource detail page */
 
+.resource-list-layout,
 .metadata-detail-layout {
     display: grid;
     column-gap: 2rem;
@@ -923,19 +939,23 @@ header .login-link {
     grid-template-rows: minmax(0, auto);
 }
 
+.resource-list-layout__content,
 .metadata-detail-layout__content {
     grid-area: content;
     display: contents;
 }
 
+.resource-list-layout__header,
 .metadata-detail-layout__header {
     grid-area: header;
 }
 
+.resource-list-layout__toc,
 .metadata-detail-layout__toc {
     grid-area: toc;
 }
 
+.resource-list-layout__body,
 .metadata-detail-layout__body {
     grid-area: body;
 }
@@ -1978,11 +1998,12 @@ ul.tree ul {
         text-align: end;
     }
 
+    .resource-list-layout,
     .metadata-detail-layout {
         grid-template-areas:
             "header toc"
             "body   toc";
-        grid-template-columns: minmax(0, 3fr) 1fr;
+        grid-template-columns: minmax(0, 3fr) 1.4fr;
     }
 
     aside .resource-detail-section {

@@ -9,21 +9,12 @@
 {% breadcrumb_item_active title %}
 {% endblock breadcrumbs %}
 {% block aside %}
-<div class="d-xl-block d-none col-xl-4 col-lg-3 border-start">
-    <section class="pt-0">
-        <div class="mx-auto">
-            {% include 'browse/toc/static_dataset_toc_content.html' %}
-        </div>
-    </section>
-</div>
-{% endblock aside %}
-{% block aside_responsive %}
-<div class="d-xl-none d-block col-xl-8 mt-4">
-    <section class="pb-0">
+<div class="position-sticky browse-toc-wrapper">
+    <section>
         {% include 'browse/toc/static_dataset_toc_content.html' %}
     </section>
 </div>
-{% endblock aside_responsive %}
+{% endblock aside %}
 {% block resource_count %}
 {% if resources|length == 1 %}{{ resources|length }} {{ type_readable }}{% else %}{{ resources|length }} {{ type_plural_readable }}{% endif %},
 {% if data_subset_count == 1 %}
