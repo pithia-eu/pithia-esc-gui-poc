@@ -21,23 +21,28 @@
 {% csrf_token %}
 <div class="metadata-detail-layout">
     <div class="metadata-detail-layout__content">
+        {# Header #}
         <div class="metadata-detail-layout__header">
             <div class="resource-detail-top-section">
                 <div class="d-flex flex-column align-items-start row-gap-1 mb-2">
                     <div class="d-flex flex-lg-row flex-column align-items-lg-baseline align-items-start justify-content-start column-gap-4 row-gap-3 w-100">
                         <div class="d-flex flex-column-reverse align-items-start row-gap-1">
+                            {# Main heading #}
                             <h1 class="text-break mb-0">{{ resource.name }}</h1>
+                            {# Metadata type #}
                             <div>
                                 <span class="text-body-secondary">{{ resource.type_readable|title }}</span>
                                 {% block inline_post_metadata_type_line %}{% endblock inline_post_metadata_type_line %}
                             </div>
                         </div>
                     </div>
+                    {# Short name (if applicable) #}
                     {% if 'shortName' in resource.json and resource.json.shortName %}
                     <span class="text-body-secondary">({{ resource.json.shortName }})</span>
                     {% endif %}
                 </div>
                 {% block pre_last_modified_date_content %}{% endblock pre_last_modified_date_content %}
+                {# Last modified date #}
                 <div class="text-body-secondary">
                     Last updated on {{ scientific_metadata_last_modification_date_parsed|date:'M jS, Y' }}
                     {% block inline_post_last_modified_date_content %}{% endblock inline_post_last_modified_date_content %}
@@ -45,13 +50,15 @@
                 {% block post_last_modified_date_content %}{% endblock post_last_modified_date_content %}
             </div>
             {% block pre_responsible_parties_content %}{% endblock pre_responsible_parties_content %}
-            {# Responsible parties section #}
+            {# Responsible parties #}
             {% include 'browse/detail/sections/top/responsible_parties_top_section.html' %}
             {% block pre_description_content %}{% endblock pre_description_content %}
+            {# Description #}
             {% block description_section %}
             {% include 'browse/detail/sections/description_section.html' %}
             {% endblock description_section %}
         </div>
+        {# TOC #}
         <aside class="metadata-detail-layout__toc">
             <section class="resource-detail-section sticky-top">
                 <h2 class="exclude-from-toc px-lg-3 px-0">In This Page</h2>
@@ -62,6 +69,7 @@
                 </nav>
             </section>
         </aside>
+        {# Main body #}
         <div class="metadata-detail-layout__body">
             {% block post_description_content %}{% endblock post_description_content %}
             <section id="further-information-section" class="resource-detail-section">
