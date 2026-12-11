@@ -24,7 +24,7 @@ function loadTableOfContentsElement(tableOfContentsElement) {
         }
         anchorElement.textContent = h2TextContent;
         anchorElement.classList.add("d-inline-block");
-        anchorElement.classList.add("fs-6");
+        anchorElement.classList.add("fs-sm");
         anchorElement.classList.add("link-body");
         anchorElement.classList.add("list-group-item-action");
         anchorElement.classList.add("w-100");
