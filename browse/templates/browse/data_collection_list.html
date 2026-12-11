@@ -49,7 +49,7 @@ Unlike <a href="{% url 'browse:static_dataset_tree' %}">Static Datasets</a>, dat
                 <div class="border rounded">
                     <ul id="list-{{ section_name }}" class="list-group list-group-flush list-group-searchable">
                         {% for dc in value %}
-                        <li id="li_{{ dc.pk }}" class="list-group-item data-collection-list-item">
+                        <li id="li_{{ dc.pk }}" class="list-group-item">
                             <a href="{{ dc.get_absolute_url }}">{{ dc.name|default:dc.localid }}</a>
                         </li>
                         {% endfor %}

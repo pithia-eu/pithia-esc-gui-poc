@@ -22,7 +22,7 @@ function getListItemsFromAllSections() {
 
 function getListItemsFromSection(section) {
     return Array.from(
-        section.querySelectorAll(".data-collection-list-item")
+        section.querySelectorAll("li")
     );
 }
 
