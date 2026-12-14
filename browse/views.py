@@ -68,7 +68,7 @@ def data_collection_related_resource_types(request):
     Lists the links to these pages and the total number of
     registrations for each scientific metadata type.
     """
-    num_current_organsations = models.Organisation.objects.count()
+    num_current_organisations = models.Organisation.objects.count()
     num_current_individuals = models.Individual.objects.count()
     num_current_projects = models.Project.objects.count()
     num_current_platforms = models.Platform.objects.count()
@@ -82,7 +82,7 @@ def data_collection_related_resource_types(request):
     num_current_data_collections = models.DataCollection.objects.count()
     return render(request, 'browse/data_collection_related_resource_types.html', {
         'title': _DATA_COLLECTION_RELATED_RESOURCE_TYPES_PAGE_TITLE,
-        'num_current_organisations': num_current_organsations,
+        'num_current_organisations': num_current_organisations,
         'num_current_individuals': num_current_individuals,
         'num_current_projects': num_current_projects,
         'num_current_platforms': num_current_platforms,
@@ -94,6 +94,20 @@ def data_collection_related_resource_types(request):
         'num_current_computations': num_current_computations,
         'num_current_processes': num_current_processes,
         'num_current_data_collections': num_current_data_collections,
+        'total_num': (
+            num_current_organisations
+            + num_current_individuals
+            + num_current_projects
+            + num_current_platforms
+            + num_current_instruments
+            + num_current_operations
+            + num_current_acquisition_capability_sets
+            + num_current_acquisitions
+            + num_current_computation_capability_sets
+            + num_current_computations
+            + num_current_processes
+            + num_current_data_collections
+        ),
     })
 
 

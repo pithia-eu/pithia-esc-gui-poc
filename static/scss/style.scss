@@ -925,13 +925,26 @@ header .login-link {
 }
 
 /* || Metadata browsing pages */
-.resource-list-layout {
-    gap: 1.5rem;
+.resource-list-layout,
+.resource-list-with-toc-layout {
+    display: grid;
+    column-gap: 2rem;
+    grid-template-areas:
+        "header"
+        "body";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, auto);
+}
+
+.resource-list-with-toc-layout {
+    grid-template-areas:
+        "header"
+        "toc"
+        "body";
 }
 
 /* || Resource detail page */
 
-.resource-list-layout,
 .metadata-detail-layout {
     display: grid;
     column-gap: 2rem;
@@ -2003,6 +2016,19 @@ ul.tree ul {
     }
 
     .resource-list-layout,
+    .resource-list-with-toc-layout {
+        grid-template-areas:
+            "header"
+            "body";
+        grid-template-columns: minmax(0, 3fr) 1.4fr;
+    }
+
+    .resource-list-with-toc-layout {
+        grid-template-areas:
+            "header toc"
+            "body   toc";
+    }
+
     .metadata-detail-layout {
         grid-template-areas:
             "header toc"
