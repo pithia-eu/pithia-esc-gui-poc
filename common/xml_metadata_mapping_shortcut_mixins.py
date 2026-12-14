@@ -550,6 +550,13 @@ class GmdContactInfoMetadataPropertiesMixin(BaseMetadataPropertiesShortcutMixin)
         return self._get_first_element_value_or_blank_string_with_xpath_query('.//%s:electronicMailAddress/%s:CharacterString' % (NamespacePrefix.GMD, NamespacePrefix.GCO))
 
     @property
+    def email_addresses(self):
+        return [
+            self._get_element_value_or_blank_string(email_address)
+            for email_address in self._get_elements_with_xpath_query('.//%s:electronicMailAddress/%s:CharacterString' % (NamespacePrefix.GMD, NamespacePrefix.GCO))
+        ]
+
+    @property
     def online_resource(self):
         return self._get_first_element_value_or_blank_string_with_xpath_query('.//%s:linkage/%s:URL' % (NamespacePrefix.GMD, NamespacePrefix.GMD))
 
@@ -588,6 +595,10 @@ class GmdContactInfoMetadataPropertiesMixin(BaseMetadataPropertiesShortcutMixin)
             for key, value in unformatted_non_address_contact_info.items()
             if value and value.strip()
         }
+        if self.email_addresses:
+            formatted_non_address_contact_info.update({
+                'email_addresses': self.email_addresses,
+            })
         return formatted_non_address_contact_info
 
     @property
