@@ -333,7 +333,7 @@ a.box-link:active {
 }
 
 /* Link styles - in lists */
-li a:only-child {
+li a:not(.box-link):only-child {
     display: inline-block;
 }
 
