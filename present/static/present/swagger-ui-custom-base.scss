@@ -1,3 +1,35 @@
+@use "sass:map";
+// Required
+@import "../../../node_modules/bootstrap/scss/functions";
+
+// Default variable overrides
+$primary: #007bb1;
+// The rem breakpoints were converted from the
+// default Bootstrap breakpoints (that assumes
+// the font size is 16px). The rem breakpoints
+// should adapt better than the px breakpoints:
+// - xs: 0
+// - sm: 576px
+// - md: 768px
+// - lg: 992px
+// - xl: 1200px
+// - xxl: 1400px
+$grid-breakpoints: (
+    xs: 0,
+    sm: 36rem,
+    md: 48rem,
+    lg: 62rem,
+    xl: 75rem,
+    xxl: 87.5rem
+);
+
+// Required
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/variables-dark";
+@import "../../../node_modules/bootstrap/scss/maps";
+@import "../../../node_modules/bootstrap/scss/mixins";
+@import "../../../node_modules/bootstrap/scss/root";
+
 /* Re-style these elements */
 /* Increases the font size of the endpoint
 dropdown heading. */
@@ -176,7 +208,7 @@ full width of the screen on smaller screen sizes */
     display: none !important;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
     /* Increases the padding between the endpoints section
     description and its heading. */
     .opblock-tag p {
@@ -197,17 +229,17 @@ full width of the screen on smaller screen sizes */
     }
 }
 
-@media (prefers-color-scheme: light) {
-    /* Removes any HTTP method theming related to the bottom border
-    (e.g., GET has a blue bottom border colour, PUT has an orange
-    bottom border colour). */
-    .swagger-ui .opblock .opblock-summary {
-        border-color: #eee !important;
-        border-bottom: 1px solid #eee !important;
-    }
+/* Removes any HTTP method theming related to the bottom border
+(e.g., GET has a blue bottom border colour, PUT has an orange
+bottom border colour). */
+.swagger-ui .opblock .opblock-summary {
+    border-color: #eee !important;
+    border-bottom: 1px solid #eee !important;
 }
 
-@media (prefers-color-scheme: dark) {
+$color-mode-type: data;
+
+@include color-mode(dark) {
     .swagger-ui .loading-container {
         background-color: var(--bs-tertiary-bg);
     }

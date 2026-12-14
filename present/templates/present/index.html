@@ -9,9 +9,12 @@
 {% load static %}
 {% block styles %}
 <link rel="stylesheet" type="text/css" href={% static 'present/swagger-ui.css' %}>
-<link rel="stylesheet" type="text/css" href={% static 'present/SwaggerDark.css' %}>
-<link rel="stylesheet" type="text/css" href={% static 'present/swagger-ui-custom-base.css' %}>
-<link rel="stylesheet" type="text/css" href={% static 'present/swagger-ui-custom.css' %}>
+{% load compress %}
+{% compress css %}
+<link rel="stylesheet" type="text/x-scss" href={% static 'present/SwaggerDark.scss' %}>
+<link rel="stylesheet" type="text/x-scss" href={% static 'present/swagger-ui-custom-base.scss' %}>
+<link rel="stylesheet" type="text/x-scss" href={% static 'present/swagger-ui-custom.scss' %}>
+{% endcompress %}
 {% endblock styles %}
 
 {% block scripts %}

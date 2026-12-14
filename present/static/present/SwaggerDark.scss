@@ -1,9 +1,39 @@
 /* GitHub repository: https://github.com/Amoenus/SwaggerDark/tree/master */
+@use "sass:map";
+// Required
+@import "../../../node_modules/bootstrap/scss/functions";
 
-@media only screen and (prefers-color-scheme: dark) {
+// Default variable overrides
+$primary: #007bb1;
+// The rem breakpoints were converted from the
+// default Bootstrap breakpoints (that assumes
+// the font size is 16px). The rem breakpoints
+// should adapt better than the px breakpoints:
+// - xs: 0
+// - sm: 576px
+// - md: 768px
+// - lg: 992px
+// - xl: 1200px
+// - xxl: 1400px
+$grid-breakpoints: (
+    xs: 0,
+    sm: 36rem,
+    md: 48rem,
+    lg: 62rem,
+    xl: 75rem,
+    xxl: 87.5rem
+);
 
-    a { color: #8c8cfa; }
+// Required
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/variables-dark";
+@import "../../../node_modules/bootstrap/scss/maps";
+@import "../../../node_modules/bootstrap/scss/mixins";
+@import "../../../node_modules/bootstrap/scss/root";
 
+$color-mode-type: data;
+
+@include color-mode(dark) {
     ::-webkit-scrollbar-track-piece { background-color: rgba(255, 255, 255, .2) !important; }
 
     ::-webkit-scrollbar-track { background-color: rgba(255, 255, 255, .3) !important; }
