@@ -311,7 +311,6 @@ a.box-link:active {
 }
 
 /* Link styles - metadata server URLs */
-
 .metadata-server-url.loading {
     text-decoration: none !important;
     cursor: wait;
@@ -331,6 +330,11 @@ a.box-link:active {
 
 .metadata-server-url:not(.loading) .metadata-server-url-text.badge {
     text-decoration: none;
+}
+
+/* Link styles - in lists */
+li a:only-child {
+    display: inline-block;
 }
 
 /* || External link styling */
