@@ -2,7 +2,7 @@
 <span class="operation-time-range">
     {{ start_time_conjunction|default:'' }}
     {% if resource.properties.operation_time.time_period.begin.time_position %}
-    <span class="d-inline-block rounded font-monospace fs-xs bg-body-tertiary px-2 py-1">
+    <span class="d-inline-block">
         {{ resource.properties.operation_time.time_period.begin.time_position|date:'M jS Y' }}
     </span>
     {% else %}
@@ -10,7 +10,7 @@
     {% endif %}
     {{ end_time_conjunction|default:'to' }}
     {% if resource.properties.operation_time.time_period.end.time_position %}
-    <span class="d-inline-block rounded font-monospace fs-xs bg-body-tertiary px-2 py-1">
+    <span class="d-inline-block">
         {{ resource.properties.operation_time.time_period.end.time_position|date:'M jS Y' }}
     </span>
     {% else %}

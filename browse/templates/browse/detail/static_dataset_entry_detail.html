@@ -2,11 +2,14 @@
 
 {# Appears after the last modified date #}
 {% block post_last_modified_date_content %}
-{% if resource.properties.static_dataset_category %}
-{% with types=resource.properties.static_dataset_category %}
-{% include 'browse/detail/components/type_section_list.html' %}
-{% endwith %}
-{% endif %}
+<div class="dot-properties">
+    {# Static dataset category #}
+    {% if resource.properties.static_dataset_category %}
+    {% with types=resource.properties.static_dataset_category %}
+    {% include 'browse/detail/components/type_section_list.html' %}
+    {% endwith %}
+    {% endif %}
+</div>
 {# Data Subsets #}
 {% if resource.data_subsets %}
 <div class="mt-4">

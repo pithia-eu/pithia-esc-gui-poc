@@ -997,6 +997,36 @@ header .login-link {
     padding-bottom: var(--resource-detail-top-section-padding);
 }
 
+.dot-properties {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.25rem;
+    align-items: start;
+    color: var(--bs-secondary-color);
+    font-size: 1rem;
+    padding-block-start: 1rem;
+}
+
+.dot-properties:not(:has(*)) {
+    padding-block-start: 0;
+}
+
+.dot-properties h2 {
+    display: inline;
+    font-size: 1rem;
+    color: var(--bs-secondary-color);
+    margin-block-end: 0;
+}
+
+.dot-properties ul {
+    margin-block-end: 0;
+}
+
+h2#responsible-parties {
+    font-size: 1rem;
+    color: var(--bs-secondary-color);
+}
+
 /* Resource detail page - responsible parties section */
 #responsible-parties-top-section {
     font-size: var(--fs-sm);

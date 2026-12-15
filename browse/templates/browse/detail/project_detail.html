@@ -2,22 +2,24 @@
 
 {# Appears after the last modified date #}
 {% block post_last_modified_date_content %}
-{# Status #}
-{% if resource.properties.status %}
-<section class="d-flex align-items-center flex-wrap row-gap-1 column-gap-1 fs-sm text-body-secondary pt-3 pb-0">
-    <h2 id="status" class="d-inline fs-sm mb-0">
-        Status
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
-            <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
-        </svg>
-    </h2>
-    {% with value=resource.properties.status url_text_extra_classes='text-secondary-emphasis' %}
-    {% include 'browse/placeholders/ontology_server_url_placeholder_no_link.html' %}
-    {% endwith %}
-</section>
-{% endif %}
-{# Website #}
-{% include 'browse/detail/sections/website_section.html' %}
+<div class="dot-properties">
+    {# Status #}
+    {% if resource.properties.status %}
+    <div>
+        <h2 id="status" class="d-inline text-body-secondary mb-0">
+            Status
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
+                <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+            </svg>
+        </h2>
+        {% with value=resource.properties.status %}
+        {% include 'browse/placeholders/ontology_server_url_placeholder_no_link.html' %}
+        {% endwith %}
+    </div>
+    {% endif %}
+    {# Website #}
+    {% include 'browse/detail/sections/website_section.html' %}
+</div>
 {# Sub-projects #}
 {% if resource.properties.sub_projects %}
 <div class="mt-4">

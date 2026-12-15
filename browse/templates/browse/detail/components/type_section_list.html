@@ -1,25 +1,27 @@
 {% load project_tags %}
-<span class="fw-medium text-body-secondary fs-sm">Type</span>
-<span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot fs-xs text-body-secondary" viewBox="0 0 16 16">
-        <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
-    </svg>
-</span>
-<ul class="d-inline-flex flex-wrap row-gap-1 column-gap-1 list-unstyled {{ top_padding|default:'pt-3' }} mb-0">
-    {% for type in types|wrap_in_list_if_dict %}
-    <li>
-        {% with value=type url_text_extra_classes='text-body-secondary' %}
-        <span class="d-inline-flex align-items-center column-gap-1">
-            {% block ontology_placeholder_include %}
-            {% include 'browse/placeholders/ontology_server_url_placeholder.html' %}
-            {% endblock ontology_placeholder_include %}
-            {% if not forloop.last %}
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
-                <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
-            </svg>
-            {% endif %}
-        </span>
-        {% endwith %}
-    </li>
-    {% endfor %}
-</ul>
+<div>
+    <h2 class="fw-medium text-body-secondary">Type</h2>
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot fs-xs text-body-secondary" viewBox="0 0 16 16">
+            <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+        </svg>
+    </span>
+    <ul class="d-inline-flex flex-wrap row-gap-1 column-gap-1 list-unstyled mb-0">
+        {% for type in types|wrap_in_list_if_dict %}
+        <li>
+            {% with value=type url_text_extra_classes='text-body-secondary' %}
+            <span class="d-inline-flex align-items-center column-gap-1">
+                {% block ontology_placeholder_include %}
+                {% include 'browse/placeholders/ontology_server_url_placeholder.html' %}
+                {% endblock ontology_placeholder_include %}
+                {% if not forloop.last %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
+                    <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+                </svg>
+                {% endif %}
+            </span>
+            {% endwith %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>

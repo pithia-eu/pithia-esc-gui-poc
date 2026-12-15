@@ -2,40 +2,42 @@
 
 {# Appears after the last modified date #}
 {% block post_last_modified_date_content %}
-{# Type #}
-{% if resource.properties.type %}
-{% with types=resource.properties.type %}
-{% include 'browse/detail/components/platform/platform_type_section_list.html' %}
-{% endwith %}
-{% endif %}
-{# Website #}
-{% include 'browse/detail/sections/website_section.html' %}
-{# Standard identifiers #}
-{% if resource.properties.standard_identifiers %}
-<ul class="d-flex flex-wrap row-gap-1 column-gap-1 list-unstyled fs-sm text-body-secondary pt-3 mb-0">
-    <li>
-        <h2 class="d-inline fs-sm mb-0">Standard Identifiers</h2>
-        <span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
-                <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
-            </svg>
-        </span>
-    </li>
-    {% for standard_identifier in resource.properties.standard_identifiers %}
-    <li>
-        <span class="d-inline-flex align-items-center column-gap-1">
-            {{ standard_identifier.value }}
-            <span class="text-body-secondary">({{ standard_identifier.authority }})</span>
-            {% if not forloop.last %}
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
-                <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
-            </svg>
-            {% endif %}
-        </span>
-    </li>
-    {% endfor %}
-</ul>
-{% endif %}
+<div class="dot-properties">
+    {# Type #}
+    {% if resource.properties.type %}
+    {% with types=resource.properties.type %}
+    {% include 'browse/detail/components/platform/platform_type_section_list.html' %}
+    {% endwith %}
+    {% endif %}
+    {# Standard identifiers #}
+    {% if resource.properties.standard_identifiers %}
+    <ul class="d-flex flex-wrap row-gap-1 column-gap-1 list-unstyled">
+        <li>
+            <h2>Standard Identifiers</h2>
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
+                    <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+                </svg>
+            </span>
+        </li>
+        {% for standard_identifier in resource.properties.standard_identifiers %}
+        <li>
+            <span class="d-inline-flex align-items-center column-gap-1">
+                {{ standard_identifier.value }}
+                <span class="text-body-secondary">({{ standard_identifier.authority }})</span>
+                {% if not forloop.last %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
+                    <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+                </svg>
+                {% endif %}
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {# Website #}
+    {% include 'browse/detail/sections/website_section.html' %}
+</div>
 {# Child Platforms #}
 {% if resource.properties.child_platforms %}
 <div class="mt-4">

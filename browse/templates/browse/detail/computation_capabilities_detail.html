@@ -2,26 +2,28 @@
 
 {# Appears after the last modified date #}
 {% block post_last_modified_date_content %}
-{# Version #}
-{% if resource.properties.computation_version %}
-<div class="d-flex align-items-center flex-wrap row-gap-1 column-gap-1 fs-sm text-body-secondary pt-3">
-    <h2 id="version" class="d-inline fs-sm text-body-secondary mb-0">
-        Version
+<div class="dot-properties">
+    {# Version #}
+    {% if resource.properties.computation_version %}
+    <div>
+        <h2 id="version">
+            Version
+        </h2>
         <span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="fs-xs bi bi-dot" viewBox="0 0 16 16">
                 <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
             </svg>
         </span>
-    </h2>
-    <p class="mb-0">{{ resource.properties.computation_version }}</p>
+        <span>{{ resource.properties.computation_version }}</span>
+    </div>
+    {% endif %}
+    {# Types #}
+    {% if resource.properties.types %}
+    {% with types=resource.properties.types %}
+    {% include 'browse/detail/components/type_section_list.html' %}
+    {% endwith %}
+    {% endif %}
 </div>
-{% endif %}
-{# Types #}
-{% if resource.properties.types %}
-{% with types=resource.properties.types %}
-{% include 'browse/detail/components/type_section_list.html' %}
-{% endwith %}
-{% endif %}
 {# Child Computations #}
 {% if resource.properties.child_computations %}
 <div class="mt-4">
