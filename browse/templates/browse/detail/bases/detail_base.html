@@ -47,11 +47,11 @@
                     Last updated on {{ scientific_metadata_last_modification_date_parsed|date:'M jS, Y' }}
                     {% block inline_post_last_modified_date_content %}{% endblock inline_post_last_modified_date_content %}
                 </div>
+                {% block pre_responsible_parties_content %}{% endblock pre_responsible_parties_content %}
+                {# Responsible parties #}
+                {% include 'browse/detail/sections/top/responsible_parties_top_section.html' %}
                 {% block post_last_modified_date_content %}{% endblock post_last_modified_date_content %}
             </div>
-            {% block pre_responsible_parties_content %}{% endblock pre_responsible_parties_content %}
-            {# Responsible parties #}
-            {% include 'browse/detail/sections/top/responsible_parties_top_section.html' %}
             {% block pre_description_content %}{% endblock pre_description_content %}
             {# Description #}
             {% block description_section %}
