@@ -1,53 +1,118 @@
-const furtherInformationSectionDetailsElement = document.querySelector("#further-information-section > details");
+function addHeadingsToTableOfContents(tableOfContentsElement) {
+    clearPlaceholders(tableOfContentsElement);
+    addTopLevelHeadings(tableOfContentsElement);
+    addNestedHeadings();
 
+    function clearPlaceholders(tableOfContentsElement) {
+        tableOfContentsElement.innerHTML = "";
+    }
 
-function loadTableOfContentsElement(tableOfContentsElement) {
-    // Clear placeholders
-    tableOfContentsElement.innerHTML = "";
+    function createHeadingListItem(heading) {
+        const result = document.createElement("LI");
+        result.classList.add("list-group-item");
+        result.classList.add("p-0");
+        result.append(createHeadingLink(heading));
+        return result;
 
-    // Add links to headings
-    const tocHeadings = document.querySelectorAll(".resource-detail-section h2:not(.exclude-from-toc), .include-in-toc");
-
-    tocHeadings.forEach(tocHeading => {
-        const tocListItem = document.createElement("LI");
-        tocListItem.classList.add("list-group-item");
-        tocListItem.classList.add("p-0");
-        // Configure link to heading
-        const anchorElement = document.createElement("A");
-        anchorElement.setAttribute("href", "#");
-        if (tocHeading.hasAttribute("id")) {
-            anchorElement.setAttribute("href", `#${tocHeading.id}`);
+        function createHeadingLink(heading) {
+            const result = document.createElement("A");
+            result.setAttribute("href", "#");
+            if (heading.hasAttribute("id")) {
+                result.setAttribute("href", `#${heading.id}`);
+            }
+            let headingTextContent = heading.childNodes[0].textContent;
+            if (!headingTextContent.trim()) {
+                headingTextContent = heading.textContent;
+            }
+            result.textContent = headingTextContent;
+            result.classList.add("d-inline-block");
+            result.classList.add("fs-sm");
+            result.classList.add("link-body");
+            result.classList.add("list-group-item-action");
+            result.classList.add("w-100");
+            result.classList.add("px-3");
+            result.classList.add("py-2");
+            const furtherInformationSectionDetailsElement = document.querySelector(
+                "#further-information-section > details"
+            );
+            if (furtherInformationSectionDetailsElement.querySelector(`#${heading.id}`)) {
+                result.addEventListener("click", () => {
+                    furtherInformationSectionDetailsElement.setAttribute("open", "open");
+                });
+            }
+            return result;
         }
-        let h2TextContent = tocHeading.childNodes[0].textContent;
-        if (!h2TextContent.trim()) {
-            h2TextContent = tocHeading.textContent;
-        }
-        anchorElement.textContent = h2TextContent;
-        anchorElement.classList.add("d-inline-block");
-        anchorElement.classList.add("fs-sm");
-        anchorElement.classList.add("link-body");
-        anchorElement.classList.add("list-group-item-action");
-        anchorElement.classList.add("w-100");
-        anchorElement.classList.add("px-3");
-        anchorElement.classList.add("py-2");
-        if (furtherInformationSectionDetailsElement.querySelector(`#${tocHeading.id}`)) {
-            anchorElement.addEventListener("click", () => {
-                furtherInformationSectionDetailsElement.setAttribute("open", "open");
+    }
+
+    function addTopLevelHeadings(tableOfContentsElement) {
+        const tocTopLevelHeadings = document.querySelectorAll(".resource-detail-section h2:not(.exclude-from-toc)");
+
+        tocTopLevelHeadings.forEach(heading => {
+            tableOfContentsElement.appendChild(createHeadingListItem(heading));
+        });
+    }
+
+    function addNestedHeadings() {
+        const allHeadings = Array.from(document.querySelectorAll(
+            ".resource-detail-section h2:not(.exclude-from-toc), .include-in-toc"
+        ));
+        allHeadings
+            .filter(heading => heading.tagName.toLowerCase() === "h2")
+            .map((h2Heading, i, array) => {
+                // Headings in-between h2 headings are counted
+                // as nested headings.
+                const isLastH2Heading = i === array.length - 1;
+                const nestedHeadings = allHeadings.slice(
+                    allHeadings.indexOf(h2Heading),
+                    (isLastH2Heading) ? undefined : allHeadings.indexOf(array[i + 1])
+                );
+                nestedHeadings.splice(0, 1);
+                return {
+                    heading: h2Heading,
+                    nestedHeadingsList: createNestedHeadingList(nestedHeadings)
+                };
+            })
+            .forEach(headingMapping => {
+                const parentHeadingListItem = document.querySelector(
+                    `a[href="#${headingMapping.heading.id}"]`
+                ).parentElement;
+                parentHeadingListItem.append(headingMapping.nestedHeadingsList);
             });
+
+        function createNestedHeadingList(nestedHeadings) {
+            const result = document.createElement("UL");
+            result.classList.add(
+                "list-group",
+                "list-group-flush",
+                "p-0",
+                "m-0"
+            );
+            nestedHeadings
+                .map((heading) => createHeadingListItem(heading))
+                .map((listItem, i) => enrichNestedHeadingListItem(listItem, i))
+                .forEach((listItem) => {
+                    result.append(listItem);
+                });
+            return result;
         }
-        tocListItem.append(anchorElement);
-        // Add link to TOC
-        tableOfContentsElement.appendChild(tocListItem);
-    });
+
+        function enrichNestedHeadingListItem(nestedHeadingListItem, i) {
+            const result = nestedHeadingListItem.cloneNode(true);
+            if (i === 0) {
+                result.classList.add("border-top");
+            }
+            result.querySelector("a").classList.remove("px-3");
+            result.querySelector("a").classList.add("ps-4");
+            result.querySelector("a").classList.add("pe-3");
+            return result;
+        }
+    }
 }
 
-export function loadTableOfContentsElements() {
-    const tableOfContentsElements = document.querySelectorAll(".toc");
-    for (const tableOfContentsElement of tableOfContentsElements) {
-        try {
-            loadTableOfContentsElement(tableOfContentsElement);
-        } catch (error) {
-            console.error("Encountered an error whilst loading table of contents.", error);
-        };
-    }
+export function loadTableOfContents() {
+    try {
+        addHeadingsToTableOfContents(document.querySelector(".toc"));
+    } catch (error) {
+        console.error("Encountered an error whilst loading table of contents.", error);
+    };
 }

@@ -2,7 +2,7 @@ import {
     loadRelatedMetadata,
 } from "/static/browse/related_metadata.js";
 import {
-    loadTableOfContentsElements,
+    loadTableOfContents,
 } from "/static/browse/table_of_contents.js";
 
 
@@ -12,7 +12,7 @@ function enablePopovers() {
 }
 
 window.addEventListener("load", async () => {
-    loadTableOfContentsElements();
+    loadTableOfContents();
     enablePopovers();
     await loadRelatedMetadata();
 });
