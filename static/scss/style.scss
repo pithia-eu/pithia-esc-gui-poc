@@ -987,6 +987,53 @@ header .login-link {
     width: 25%;
 }
 
+.table-responsive.border.rounded table {
+    @media (pointer: coarse) {
+        margin-block-end: 0;
+    }
+}
+
+.table-responsive.border.rounded tbody tr:last-child th,
+.table-responsive.border.rounded tbody tr:last-child td {
+    @media (pointer: coarse) {
+        border-bottom: none;
+    }
+}
+
+.resource-detail-section th,
+.resource-detail-section td {
+    padding-inline: 1rem;
+}
+
+.resource-detail-section table tbody th:first-child {
+    font-weight: 400;
+}
+
+.resource-detail-section th:first-child,
+.resource-detail-section td:first-child {
+    padding-inline-start: 0;
+}
+
+.resource-detail-section th:last-child,
+.resource-detail-section td:last-child {
+    padding-inline-end: 0;
+}
+
+.resource-detail-section tr.table-active th:first-child,
+.resource-detail-section tr.table-active td:first-child,
+.resource-detail-section tr.table-active th:last-child,
+.resource-detail-section tr.table-active td:last-child {
+    padding-inline: 0.5rem;
+}
+
+.resource-detail-section tr.table-active th {
+    font-weight: bold !important;
+}
+
+.resource-detail-section tr.table-active td {
+    color: var(--bs-secondary-text-emphasis) !important;
+}
+
 /* Resource detail page - status, operation time */
 .metadata-server-url:has(~ .operation-time-range) .metadata-server-url-text::after {
     content: ", ";
@@ -1118,7 +1165,6 @@ h2#responsible-parties {
 .resource-detail-section .capabilities-table th,
 .resource-detail-section .capabilities-table td {
     min-width: 10em;
-    padding-inline: 1em;
 }
 
 .resource-detail-section .capabilities-table th:first-child,

@@ -7,7 +7,27 @@
 <section class="resource-detail-section">
     <h2 id="instrument-mode-pair">Instrument Mode Pair</h2>
     {% with instrument_mode_pair=resource.properties.instrument_mode_pair %}
-    <dl class="d-flex flex-column row-gap-3">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <th class="w-50" scope="col">Instrument</th>
+                <th class="w-50" scope="col">Operational Mode</th>
+            </thead>
+            <tbody>
+                <th scope="row">
+                    {% with value=instrument_mode_pair.instrument %}
+                    {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
+                    {% endwith %}
+                </th>
+                <td>
+                    {% with value=instrument_mode_pair.mode %}
+                    {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
+                    {% endwith %}
+                </td>
+            </tbody>
+        </table>
+    </div>
+    {% comment %} <dl class="d-flex flex-column row-gap-3">
         <div>
             <dt>Instrument</dt>
             <dd>
@@ -24,7 +44,7 @@
                 {% endwith %}
             </dd>
         </div>
-    </dl>
+    </dl> {% endcomment %}
     {% endwith %}
 </section>
 {% endif %}

@@ -6,19 +6,19 @@
     </h2>
     <div class="mb-2">{% include 'browse/detail/components/capability_links_help_button.html' %}</div>
     <div class="table-responsive">
-        <table class="capabilities-table table table-striped table-hover">
+        <table class="capabilities-table table table-hover">
             <thead>
                 <tr>
-                    <th class="text-nowrap">{{ capabilities_column_header|default:'Capabilities' }}</th>
-                    <th class="text-nowrap">Platforms</th>
-                    <th class="text-nowrap">Standard Identifiers</th>
-                    <th class="text-nowrap">Time Spans</th>
+                    <th class="text-nowrap" scope="col">{{ capabilities_column_header|default:'Capabilities' }}</th>
+                    <th class="text-nowrap" scope="col">Platforms</th>
+                    <th class="text-nowrap" scope="col">Standard Identifiers</th>
+                    <th class="text-nowrap" scope="col">Time Spans</th>
                 </tr>
             </thead>
             <tbody>
                 {% for cap_link in resource.properties.capability_links %}
                 <tr>
-                    <td class="align-middle">
+                    <th class="align-middle" scope="row">
                         {# Computation capabilities #}
                         {% if cap_link.computation_capabilities %}
                         {% with value=cap_link.computation_capabilities %}
@@ -31,7 +31,7 @@
                         {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
                         {% endwith %}
                         {% endif %}
-                    </td>
+                    </th>
                     <td class="align-middle">
                         {# Platforms #}
                         {% if cap_link.platforms %}

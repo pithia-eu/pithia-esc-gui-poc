@@ -5,26 +5,26 @@
         <span class="text-body-secondary">({{ resource.properties.capabilities|length }})</span>
     </h2>
     <div class="table-responsive">
-        <table class="capabilities-table table table-striped table-hover">
+        <table class="capabilities-table table table-hover">
             <thead>
                 <tr>
-                    <th class="text-nowrap">Name</th>
-                    <th class="text-nowrap">Observed Property</th>
-                    <th class="text-nowrap">Dimensionality Instance</th>
-                    <th class="text-nowrap">Dimensionality Timeline</th>
-                    <th class="text-nowrap">Cadence</th>
-                    <th class="text-nowrap">Vector Representation</th>
-                    <th class="text-nowrap">Co-ordinate System</th>
-                    <th class="text-nowrap">Units</th>
-                    <th class="text-nowrap">Qualifiers</th>
+                    <th class="text-nowrap" scope="col">Name</th>
+                    <th class="text-nowrap" scope="col">Observed Property</th>
+                    <th class="text-nowrap" scope="col">Dimensionality Instance</th>
+                    <th class="text-nowrap" scope="col">Dimensionality Timeline</th>
+                    <th class="text-nowrap" scope="col">Cadence</th>
+                    <th class="text-nowrap" scope="col">Vector Representation</th>
+                    <th class="text-nowrap" scope="col">Co-ordinate System</th>
+                    <th class="text-nowrap" scope="col">Units</th>
+                    <th class="text-nowrap" scope="col">Qualifiers</th>
                 </tr>
             </thead>
             <tbody>
                 {% for cap in resource.properties.capabilities %}
                 <tr>
-                    <td class="align-middle">
+                    <th class="align-middle" scope="row">
                         {{ cap.name }}
-                    </td>
+                    </th>
                     <td class="align-middle">
                         {% if cap.observed_property %}
                         {% with value=cap.observed_property %}

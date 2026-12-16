@@ -1,23 +1,25 @@
 <section class="resource-detail-section">
     <h2 id="inputs-and-outputs">{{ io_section_heading_text }}</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Parameter</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for io in io_data %}
-            <tr>
-                {% with forloop_counter_str=forloop.counter|stringformat:'s' %}
-                {% with default_io_name=io_name|title|add:' '|add:forloop_counter_str %}
-                <th scope="row">{{ io.name|default:default_io_name }}</th>
-                {% endwith %}
-                {% endwith %}
-                <td>{{ io.description }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for io in io_data %}
+                <tr>
+                    {% with forloop_counter_str=forloop.counter|stringformat:'s' %}
+                    {% with default_io_name=io_name|title|add:' '|add:forloop_counter_str %}
+                    <th scope="row">{{ io.name|default:default_io_name }}</th>
+                    {% endwith %}
+                    {% endwith %}
+                    <td class="fs-sm text-body-secondary">{{ io.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>

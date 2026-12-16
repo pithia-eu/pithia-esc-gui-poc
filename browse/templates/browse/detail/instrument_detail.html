@@ -37,8 +37,8 @@
         <table class="table table-hover">
             <thead>
                 <tr>
-                    <th class="ps-0">Name / ID</th>
-                    <th class="pe-0">Description</th>
+                    <th scope="col">Name and ID</th>
+                    <th scope="col">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -48,15 +48,15 @@
                     {% if request.GET.operational_mode_id == operational_mode.id %}
                     class="table-active"
                     {% endif %}>
-                    <td class="ps-0">
+                    <th scope="row">
                         <div class="d-inline-flex flex-column">
                             {{ operational_mode.name }}
                             <span class="fs-xs text-body-secondary">
                                 {{ operational_mode.id }}
                             </span>
                         </div>
-                    </td>
-                    <td class="fs-sm text-body-secondary pe-0">{{ operational_mode.description }}</td>
+                    </th>
+                    <td class="fs-sm text-body-secondary">{{ operational_mode.description }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
