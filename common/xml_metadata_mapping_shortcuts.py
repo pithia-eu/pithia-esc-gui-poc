@@ -219,6 +219,17 @@ class ComputationCapabilitiesXmlMappingShortcuts(
     def processing_outputs(self):
         return self._get_input_outputs('processingOutput')
 
+    @property
+    def software_references(self):
+        software_reference_elements = self._get_elements_with_xpath_query(
+            './/%s:softwareReference' % (self.PITHIA_NSPREFIX_XPATH)
+        )
+        return [
+            self._get_citation_from_element(software_reference_element)
+            for software_reference_element in software_reference_elements
+            if self._get_citation_from_element(software_reference_element) is not None
+        ]
+
 
 class ComputationXmlMappingShortcuts(
         GmdUrlMetadataPropertiesMixin,

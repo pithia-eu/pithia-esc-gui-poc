@@ -51,18 +51,36 @@
 
 {# Appears after the description #}
 {% block post_description_content %}
+{# Capabilities #}
 {% include 'browse/detail/sections/capabilities_section.html' %}
+{# Processing inputs #}
 {% if resource.properties.processing_inputs %}
 {% with io_section_heading_text='Processing Input Parameters' io_data=resource.properties.processing_inputs io_name='input parameter' %}
 {% include 'browse/detail/sections/input_output_section.html' %}
 {% endwith %}
 {% endif %}
+{# Processing outputs #}
 {% if resource.properties.processing_outputs %}
 {% with io_section_heading_text='Processing Output Parameters' io_data=resource.properties.processing_outputs io_name='output parameter' %}
 {% include 'browse/detail/sections/input_output_section.html' %}
 {% endwith %}
 {% endif %}
+{# Documentation #}
 {% include 'browse/detail/sections/documentations_section.html' %}
+{# Software Reference #}
+{% if resource.properties.software_references %}
+<section class="resource-detail-section">
+    <h2 id="software-reference">Software Reference</h2>
+    <ul class="d-flex flex-column row-gap-3 list-group list-group-flush documentation-list mb-0">
+        {% for documentation in resource.properties.software_references %}
+        <li
+            class="list-group-item px-0 {% if not forloop.last %}pb-4{% endif %}">
+            {% include 'browse/detail/components/documentation_section_content.html' %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
 {% endblock post_description_content %}
 
 {# Appears in the further information disclosure widget #}

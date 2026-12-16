@@ -363,13 +363,13 @@ class PithiaCapabilitiesMetadataPropertiesMixin(BaseMetadataPropertiesShortcutMi
         return self._get_capabilities_from_metadata()
 
 
-class PithiaDocumentationMetadataPropertiesMixin(BaseMetadataPropertiesShortcutMixin):
-    def _get_citation_from_documentation_element(self, documentation_element):
+class PithiaCitationMetadataPropertiesMixin(BaseMetadataPropertiesShortcutMixin):
+    def _get_citation_from_element(self, element):
         citation_element = self._get_first_element_from_list(self._get_elements_with_xpath_query(
             './/%s:Citation' % (
                 self.PITHIA_NSPREFIX_XPATH
             ),
-            parent_element=documentation_element
+            parent_element=element
         ))
         if not citation_element:
             return None
@@ -457,6 +457,8 @@ class PithiaDocumentationMetadataPropertiesMixin(BaseMetadataPropertiesShortcutM
             'other_documentation_details': other_documentation_details,
         }
 
+
+class PithiaDocumentationMetadataPropertiesMixin(PithiaCitationMetadataPropertiesMixin):
     @property
     def documentations(self):
         documentation_elements = self._get_elements_with_xpath_query(
@@ -465,7 +467,7 @@ class PithiaDocumentationMetadataPropertiesMixin(BaseMetadataPropertiesShortcutM
             )
         )
         return [
-            self._get_citation_from_documentation_element(documentation_element)
+            self._get_citation_from_element(documentation_element)
             for documentation_element in documentation_elements
             if documentation_element is not None
         ]

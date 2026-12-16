@@ -790,6 +790,7 @@ class ComputationCapabilitiesDetailView(ResourceDetailView):
                 'qualityAssessment',
                 'type',
                 'version',
+                'softwareReference',
             ]
         )
         return cleaned_property_table_dict
