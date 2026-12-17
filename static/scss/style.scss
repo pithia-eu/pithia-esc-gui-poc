@@ -993,6 +993,13 @@ header .login-link {
     }
 }
 
+.table-responsive.border.rounded table thead tr th,
+.table-responsive.border.rounded table thead tr td,
+.table-responsive.border.rounded table tbody tr th,
+.table-responsive.border.rounded table tbody tr td {
+    padding-inline: 1rem;
+}
+
 .table-responsive.border.rounded tbody tr:last-child th,
 .table-responsive.border.rounded tbody tr:last-child td {
     @media (pointer: coarse) {
