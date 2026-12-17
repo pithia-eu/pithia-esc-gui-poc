@@ -1377,24 +1377,23 @@ section .keyword-list li:last-child:after {
     content: none;
 }
 
-#metadata-information-section > details summary h2::before {
+#metadata-information-section > details summary::before {
     content: "\002B";
+    font-size: 1rem;
+    font-weight: 100;
 }
 
-#metadata-information-section > details[open] summary h2::before {
+#metadata-information-section > details[open] summary::before {
     content: "\2212";
 }
 
-#metadata-information-section > details summary h2,
-#metadata-information-section > details summary h2::before {
+#metadata-information-section > details summary h2 {
     font-size: 1rem;
     text-decoration: underline;
 }
 
 #metadata-information-section > details summary:hover h2,
-#metadata-information-section > details summary:focus-visible h2,
-#metadata-information-section > details summary:hover h2::before,
-#metadata-information-section > details summary:focus-visible h2::before {
+#metadata-information-section > details summary:focus-visible h2 {
     text-decoration: none;
 }
 
