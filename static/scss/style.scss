@@ -2368,7 +2368,7 @@ ul.tree ul {
     }
 
     #responsible-parties-top-section dl {
-        grid-template-columns: repeat(auto-fit, 14rem);
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     }
 
     #result-times-table {
