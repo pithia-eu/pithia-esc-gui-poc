@@ -44,7 +44,7 @@ from search.services import get_parents_of_registered_ontology_terms
 from utils.string_helpers import split_camel_case
 
 
-_ONTOLOGY_INDEX_PAGE_TITLE = 'Space Physics Ontology Browser'
+_ONTOLOGY_INDEX_PAGE_TITLE = 'Space Physics Ontology'
 
 
 # Create your views here.
@@ -62,12 +62,12 @@ def ontology_guide(request):
 
 
 def _get_ontology_category_term_list_page_title_from_category(category):
-    title_base = ' '.join(split_camel_case(category)).title()
+    title = ' '.join(split_camel_case(category)).title()
     if category.lower() == 'crs':
-        title_base = 'Co-ordinate Reference System'
+        title = 'Co-ordinate Reference System'
     elif category.lower() == 'verticalcrs':
-        title_base = 'Vertical Co-ordinate Reference System'
-    return f'{title_base} Terms'
+        title = 'Vertical Co-ordinate Reference System'
+    return title
 
 
 def ontology_category_terms_list(request, category):
@@ -177,7 +177,7 @@ class OntologyTermDetailView(TemplateView):
             'category': self.category,
             'category_readable': _get_ontology_category_term_list_page_title_from_category(
                 self.category
-            ).replace(" Terms", ""),
+            ),
             'registrations_referencing_ontology_term': self.get_registrations_referencing_ontology_term(),
             'ontology_index_page_breadcrumb_text': _ONTOLOGY_INDEX_PAGE_TITLE,
             'ontology_category_term_list_page_breadcrumb_text': _get_ontology_category_term_list_page_title_from_category(self.category),
