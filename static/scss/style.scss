@@ -454,6 +454,10 @@ summary::before {
     transform: translateY(-0.1em);
 }
 
+details[open] > summary::before {
+    content: "▾ ";
+}
+
 details > summary > h1,
 details > summary > h2,
 details > summary > h3,
@@ -461,10 +465,6 @@ details > summary > h4,
 details > summary > h5,
 details > summary > h6 {
     margin-bottom: 0;
-}
-
-details[open] > summary::before {
-    content: "▾ ";
 }
 
 details[open] > summary.summary-highlight {
@@ -1356,8 +1356,42 @@ section .keyword-list li:last-child:after {
     content: "";
 }
 
+#metadata-information-section {
+    padding-block: 3rem;
+}
+
 #metadata-information-section .metadata-file-link {
     word-break: break-all;
+}
+
+#metadata-information-section > details summary {
+    display: inline-flex;
+    padding: 0.25rem 0;
+}
+
+#metadata-information-section > details summary::before {
+    content: none;
+}
+
+#metadata-information-section > details summary h2::before {
+    content: "\002B";
+}
+
+#metadata-information-section > details[open] summary h2::before {
+    content: "\2212";
+}
+
+#metadata-information-section > details summary h2,
+#metadata-information-section > details summary h2::before {
+    font-size: 1rem;
+    text-decoration: underline;
+}
+
+#metadata-information-section > details summary:hover h2,
+#metadata-information-section > details summary:focus-visible h2,
+#metadata-information-section > details summary:hover h2::before,
+#metadata-information-section > details summary:focus-visible h2::before {
+    text-decoration: none;
 }
 
 .related-metadata-list {
