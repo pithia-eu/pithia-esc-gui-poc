@@ -44,18 +44,29 @@ function addHeadingsToTableOfContents(tableOfContentsElement) {
         }
     }
 
+    function topLevelHeadingSelector() {
+        return `
+            .resource-detail-section:not(#further-information-section) h2:not(.exclude-from-toc),
+            #further-information-section:has(section, table) h2
+        `;
+    }
+    
     function addTopLevelHeadings(tableOfContentsElement) {
-        const tocTopLevelHeadings = document.querySelectorAll(".resource-detail-section h2:not(.exclude-from-toc)");
-
+        const tocTopLevelHeadings = getTopLevelHeadings();
+        
         tocTopLevelHeadings.forEach(heading => {
             tableOfContentsElement.appendChild(createHeadingListItem(heading));
         });
-    }
 
+        function getTopLevelHeadings() {
+            return Array.from(
+                document.querySelectorAll(topLevelHeadingSelector())
+            );
+        }
+    }
+    
     function addNestedHeadings() {
-        const allHeadings = Array.from(document.querySelectorAll(
-            ".resource-detail-section h2:not(.exclude-from-toc), .include-in-toc"
-        ));
+        const allHeadings = getAllHeadings();
         allHeadings
             .filter(heading => heading.tagName.toLowerCase() === "h2")
             .map((h2Heading, i, array) => {
@@ -78,6 +89,12 @@ function addHeadingsToTableOfContents(tableOfContentsElement) {
                 ).parentElement;
                 parentHeadingListItem.append(headingMapping.nestedHeadingsList);
             });
+
+        function getAllHeadings() {
+            return Array.from(document.querySelectorAll(
+                `${topLevelHeadingSelector()}, .include-in-toc`
+            ))
+        }
 
         function createNestedHeadingList(nestedHeadings) {
             const result = document.createElement("UL");
