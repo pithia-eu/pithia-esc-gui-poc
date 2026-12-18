@@ -2,24 +2,26 @@
 <section id="responsible-parties-top-section" class="resource-detail-section border-top-0 pt-3 pb-0">
     <h2
         id="responsible-parties"
-        class="exclude-from-toc">Related Parties</h2>
-    <dl>
-        {% for rp in resource.properties.related_parties %}
-        <div class="fs-sm border-primary border-start border-3 px-3">
-            <dt>
-                {% with value=rp.role %}
-                {% include 'browse/placeholders/ontology_server_url_placeholder_no_link.html' %}
-                {% endwith %}
-            </dt>
-            {% for p in rp.parties %}
-            <dd>
-                {% with value=p %}
-                {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
-                {% endwith %}
-            </dd>
+        class="visually-hidden exclude-from-toc">Related Parties</h2>
+    <div>
+        <dl>
+            {% for rp in resource.properties.related_parties %}
+            <div>
+                <dt>
+                    {% with value=rp.role %}
+                    {% include 'browse/placeholders/ontology_server_url_placeholder_no_link.html' %}
+                    {% endwith %}
+                </dt>
+                {% for p in rp.parties %}
+                <dd>
+                    {% with value=p %}
+                    {% include 'browse/placeholders/resource_server_url_placeholder.html' %}
+                    {% endwith %}
+                </dd>
+                {% endfor %}
+            </div>
             {% endfor %}
-        </div>
-        {% endfor %}
-    </dl>
+        </dl>
+    </div>
 </section>
 {% endif %}

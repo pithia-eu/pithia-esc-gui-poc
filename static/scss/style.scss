@@ -1082,37 +1082,37 @@ h2#responsible-parties {
 }
 
 /* Resource detail page - responsible parties section */
-#responsible-parties-top-section {
-    font-size: var(--fs-sm);
+#responsible-parties-top-section > div {
+    overflow: hidden;
 }
 
 #responsible-parties-top-section dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    grid-auto-rows: 1fr;
-    column-gap: 0.75rem;
-    row-gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: -1.25rem;
+    row-gap: 0.75rem;
     margin-block-end: 0;
 }
 
 #responsible-parties-top-section dl > div {
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.25rem;
+    border-inline-start: var(--bs-border-color) var(--bs-border-style) var(--bs-border-width);
+    padding-inline: 1.25rem;
+}
+
+#responsible-parties-top-section dt {
+    font-weight: 500;
+    color: var(--bs-secondary-color);
 }
 
 #responsible-parties-top-section dd {
-    display: flex;
-    align-items: baseline;
-    column-gap: 0.5em;
+    display: inline-block;
     margin-bottom: 0;
 }
 
-#responsible-parties-top-section dd svg {
-    font-size: var(--fs-sm);
-    color: var(--bs-secondary-text-emphasis);
-    transform: translateY(0.15em);
-    flex-shrink: 0;
+#responsible-parties-top-section dd:has(+ dd) .metadata-server-url::after {
+    content: ",";
+    color: var(--bs-secondary-color);
+    margin-inline-end: 0.25rem;
 }
 
 #responsible-parties-top-section a {
@@ -2365,10 +2365,6 @@ ul.tree ul {
 
     .ontology-browser-terms ul.tree {
         --list-item-left-padding: 1em;
-    }
-
-    #responsible-parties-top-section dl {
-        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     }
 
     #result-times-table {
