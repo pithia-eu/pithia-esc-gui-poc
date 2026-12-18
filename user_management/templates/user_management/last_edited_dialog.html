@@ -1,0 +1,21 @@
+{% extends 'utils/dialog_template.html' %}
+{% block dialog_header_content %}
+<h2 class="fs-base-2 mb-0">
+    Last Edited By {{ metadata.name }}
+</h2>
+{% endblock dialog_header_content %}
+{% block dialog_body_content %}
+{% if not metadata.last_edited_by_member|length %}
+<p>No registrations were last edited by this member.</p>
+{% else %}
+<ul>
+    {% for resource in metadata.last_edited_by_member %}
+    <li>
+        <a href="{{ resource.get_absolute_url }}">
+            {{ resource.name }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock dialog_body_content %}

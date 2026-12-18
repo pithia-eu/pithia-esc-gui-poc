@@ -37,6 +37,7 @@ from .services import (
 
 from common.decorators import login_session_institution_required
 from common.forms import InstitutionForLoginSessionForm
+from common import models
 from pithiaesc.settings import BASE_DIR
 
 
@@ -265,6 +266,7 @@ def list_users_in_current_institution(request):
                 admin['edu_person_unique_id']: {
                     **admin,
                     'entitlement': 'admin',
+                    'last_edited_by_member': list(),
                 }
             })
         for member in get_members_without_admins_by_institution_id(institution_id):
@@ -274,6 +276,7 @@ def list_users_in_current_institution(request):
                 member['edu_person_unique_id']: {
                     **member,
                     'entitlement': 'member',
+                    'last_edited_by_member': list(),
                 }
             })
         result = {
@@ -285,9 +288,34 @@ def list_users_in_current_institution(request):
         }
         return result
 
+    table_data = create_members_table_data(
+        get_institution_id_for_login_session(request.session)
+    )
+    
+    institution_id = get_institution_id_for_login_session(request.session)
+    institution_resources = (
+        list(models.Organisation.objects.owned_by_institution(institution_id))
+        + list(models.Individual.objects.owned_by_institution(institution_id))
+        + list(models.Project.objects.owned_by_institution(institution_id))
+        + list(models.Platform.objects.owned_by_institution(institution_id))
+        + list(models.Operation.objects.owned_by_institution(institution_id))
+        + list(models.Instrument.objects.owned_by_institution(institution_id))
+        + list(models.AcquisitionCapabilities.objects.owned_by_institution(institution_id))
+        + list(models.Acquisition.objects.owned_by_institution(institution_id))
+        + list(models.ComputationCapabilities.objects.owned_by_institution(institution_id))
+        + list(models.Computation.objects.owned_by_institution(institution_id))
+        + list(models.Process.objects.owned_by_institution(institution_id))
+        + list(models.DataCollection.objects.owned_by_institution(institution_id))
+    )
+    for institution_resource in institution_resources:
+        if institution_resource.owner_id not in table_data:
+            continue
+        table_data[institution_resource.owner_id]['last_edited_by_member'].append(
+            institution_resource
+        )
+
     return render(request, 'user_management/list_institution_members.html', {
         'title': 'Members',
-        'table_data': create_members_table_data(
-            get_institution_id_for_login_session(request.session)
-        ),
+        'table_data': table_data,
+        'institution_resources': institution_resources,
     })
